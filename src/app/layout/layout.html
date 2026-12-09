@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-lg bg-dark border-bottom border-body sticky-top" data-bs-theme="dark">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-semibold" routerLink="/inicio">
+      <i class="bi bi-cpu me-1"></i> Inventech
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/inicio" routerLinkActive="active">
+            <i class="bi bi-speedometer2 me-1"></i>Inicio
+          </a>
+        </li>
+        @for (grupo of menu(); track grupo.titulo) {
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+               aria-expanded="false">{{ grupo.titulo }}</a>
+            <ul class="dropdown-menu">
+              @for (opcion of grupo.opciones; track opcion.ruta) {
+                <li>
+                  <a class="dropdown-item" [routerLink]="opcion.ruta" routerLinkActive="active">
+                    <i class="bi {{ opcion.icono }} me-2"></i>{{ opcion.etiqueta }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </li>
+        }
+      </ul>
+
+      <div class="d-flex align-items-center gap-3 text-light">
+        <div class="text-end lh-sm small">
+          <div class="fw-semibold">{{ sesion.nombre() }}</div>
+          <span class="badge text-bg-primary">{{ sesion.rol() }}</span>
+        </div>
+        <button type="button" class="btn btn-outline-light btn-sm" (click)="cerrarSesion()">
+          <i class="bi bi-box-arrow-right me-1"></i>Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container-fluid py-4 px-lg-4">
+  <router-outlet />
+</main>
