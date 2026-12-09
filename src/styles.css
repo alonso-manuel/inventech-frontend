@@ -1,1 +1,18 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales de Inventech (Bootstrap 5.3 se carga por CDN en index.html) */
+:root {
+  --inv-primario: #0d6efd;
+}
+
+html, body {
+  height: 100%;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Tablas compactas para los listados */
+.table-listado th {
+  white-space: nowrap;
+  font-weight: 600;
+}
