@@ -1,0 +1,143 @@
+<h1 class="h3 mb-3">Categorías y subcategorías</h1>
+
+<div class="row g-3">
+  <!-- Categorías -->
+  <div class="col-lg-5">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-header bg-body d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Categorías</span>
+        <button type="button" class="btn btn-sm btn-primary" (click)="nuevaCategoria()">
+          <i class="bi bi-plus-lg"></i> Nueva
+        </button>
+      </div>
+      <div class="list-group list-group-flush">
+        @for (c of categorias(); track c.idCategoria) {
+          <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center cursor-pointer"
+               [class.active]="seleccionada()?.idCategoria === c.idCategoria" (click)="seleccionar(c)">
+            <span>
+              {{ c.nombre }}
+              @if (!c.activo) { <span class="badge text-bg-secondary ms-1">Inactiva</span> }
+            </span>
+            <span class="text-nowrap">
+              <button type="button" class="btn btn-sm btn-light me-1" title="Editar" (click)="editarCategoria(c, $event)">
+                <i class="bi bi-pencil"></i></button>
+              <button type="button" class="btn btn-sm btn-light text-danger" title="Eliminar"
+                      (click)="eliminarCategoria(c, $event)"><i class="bi bi-trash"></i></button>
+            </span>
+          </div>
+        } @empty {
+          <div class="list-group-item text-body-secondary">No hay categorías.</div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Subcategorías de la categoría seleccionada -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-header bg-body d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">
+          Subcategorías @if (seleccionada(); as s) { de {{ s.nombre }} }
+        </span>
+        @if (seleccionada()) {
+          <button type="button" class="btn btn-sm btn-primary" (click)="nuevaSub()">
+            <i class="bi bi-plus-lg"></i> Nueva
+          </button>
+        }
+      </div>
+      <div class="card-body">
+        @if (!seleccionada()) {
+          <p class="text-body-secondary mb-0">Seleccione una categoría para ver sus subcategorías.</p>
+        } @else {
+          <table class="table table-hover align-middle table-listado mb-0">
+            <thead><tr><th>Nombre</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody>
+              @for (s of subcategorias(); track s.idSubcategoria) {
+                <tr>
+                  <td>{{ s.nombre }}</td>
+                  <td><span class="badge" [class.text-bg-success]="s.activo" [class.text-bg-secondary]="!s.activo">
+                    {{ s.activo ? 'Activa' : 'Inactiva' }}</span></td>
+                  <td class="text-end text-nowrap">
+                    <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Editar y plantilla"
+                            (click)="editarSub(s)"><i class="bi bi-pencil"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar"
+                            (click)="eliminarSub(s)"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="text-center text-body-secondary py-3">Sin subcategorías.</td></tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (editandoCategoria() !== null) {
+  <app-modal [titulo]="editandoCategoria() ? 'Editar categoría' : 'Nueva categoría'" (cerrar)="editandoCategoria.set(null)">
+    <form [formGroup]="formCategoria" (ngSubmit)="guardarCategoria()" novalidate>
+      @if (errorForm()) { <div class="alert alert-danger py-2 small">{{ errorForm() }}</div> }
+      <div class="mb-3">
+        <label for="catNombre" class="form-label">Nombre *</label>
+        <input id="catNombre" class="form-control" formControlName="nombre"
+               [class.is-invalid]="formCategoria.controls.nombre.invalid && formCategoria.controls.nombre.touched">
+        <div class="invalid-feedback">El nombre es obligatorio (máximo 50 caracteres).</div>
+      </div>
+      <div class="form-check form-switch mb-3">
+        <input id="catActivo" type="checkbox" class="form-check-input" formControlName="activo">
+        <label for="catActivo" class="form-check-label">Activa</label>
+      </div>
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="editandoCategoria.set(null)">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="guardando()">Guardar</button>
+      </div>
+    </form>
+  </app-modal>
+}
+
+@if (editandoSub() !== null) {
+  <app-modal [titulo]="editandoSub() ? 'Editar subcategoría' : 'Nueva subcategoría'" tamano="lg"
+             (cerrar)="editandoSub.set(null)">
+    <form [formGroup]="formSub" (ngSubmit)="guardarSub()" novalidate>
+      @if (errorForm()) { <div class="alert alert-danger py-2 small">{{ errorForm() }}</div> }
+      <div class="row g-3 mb-3">
+        <div class="col-md-8">
+          <label for="subNombre" class="form-label">Nombre *</label>
+          <input id="subNombre" class="form-control" formControlName="nombre"
+                 [class.is-invalid]="formSub.controls.nombre.invalid && formSub.controls.nombre.touched">
+          <div class="invalid-feedback">El nombre es obligatorio (máximo 60 caracteres).</div>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+          <div class="form-check form-switch mb-2">
+            <input id="subActivo" type="checkbox" class="form-check-input" formControlName="activo">
+            <label for="subActivo" class="form-check-label">Activa</label>
+          </div>
+        </div>
+      </div>
+
+      <label class="form-label">
+        Plantilla de ficha técnica <span class="text-body-secondary">({{ totalPlantilla() }} seleccionadas)</span>
+      </label>
+      <div class="border rounded p-2 mb-3 overflow-auto" style="max-height: 260px">
+        <div class="row row-cols-2 row-cols-md-3 g-1">
+          @for (c of caracteristicas(); track c.idCaracteristica) {
+            <div class="col">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" [id]="'car' + c.idCaracteristica"
+                       [checked]="plantilla().has(c.idCaracteristica)" (change)="alternar(c.idCaracteristica)">
+                <label class="form-check-label small" [for]="'car' + c.idCaracteristica">{{ c.nombre }}</label>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="editandoSub.set(null)">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="guardando()">Guardar</button>
+      </div>
+    </form>
+  </app-modal>
+}

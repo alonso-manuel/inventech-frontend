@@ -1,0 +1,74 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Marcas</h1>
+  @if (puedeEditar) {
+    <button type="button" class="btn btn-primary" (click)="nuevo()">
+      <i class="bi bi-plus-lg me-1"></i>Nueva marca
+    </button>
+  }
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <input type="search" class="form-control mb-3" placeholder="Buscar por nombre..." aria-label="Buscar"
+           [value]="filtro()" (input)="filtro.set($any($event.target).value)">
+
+    @if (cargando()) {
+      <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-hover align-middle table-listado mb-0">
+          <thead>
+            <tr>
+          <th>Nombre</th>
+          <th>Estado</th>
+              @if (puedeEditar) { <th class="text-end">Acciones</th> }
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filtrados(); track item.idMarca) {
+              <tr>
+            <td>{{ item.nombre }}</td>
+            <td><span class="badge" [class.text-bg-success]="item.activo" [class.text-bg-secondary]="!item.activo">{{ item.activo ? 'Activo' : 'Inactivo' }}</span></td>
+                @if (puedeEditar) {
+                  <td class="text-end text-nowrap">
+                    <button type="button" class="btn btn-sm btn-outline-primary me-1" (click)="editar(item)"
+                            title="Editar"><i class="bi bi-pencil"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" (click)="eliminar(item)"
+                            title="Eliminar"><i class="bi bi-trash"></i></button>
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr><td colspan="3" class="text-center text-body-secondary py-4">No hay registros.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
+
+@if (editando() !== null) {
+  <app-modal [titulo]="editando() ? 'Editar marca' : 'Nueva marca'" (cerrar)="editando.set(null)">
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      @if (errorForm()) {
+        <div class="alert alert-danger py-2 small">{{ errorForm() }}</div>
+      }
+      <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre *</label>
+        <input id="nombre" type="text" class="form-control" formControlName="nombre" [class.is-invalid]="invalido('nombre')">
+        <div class="invalid-feedback">Revise este campo (obligatorio).</div>
+      </div>
+      <div class="form-check form-switch mb-3">
+        <input id="activo" type="checkbox" class="form-check-input" formControlName="activo">
+        <label for="activo" class="form-check-label">Activa</label>
+      </div>
+      <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="editando.set(null)">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+          @if (guardando()) { <span class="spinner-border spinner-border-sm me-1"></span> }Guardar
+        </button>
+      </div>
+    </form>
+  </app-modal>
+}

@@ -1,0 +1,54 @@
+<h1 class="h3 mb-3">Auditoría</h1>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <form class="row g-2 align-items-end mb-3" (ngSubmit)="buscar(0)">
+      <div class="col-md-3">
+        <label for="accion" class="form-label small mb-1">Acción</label>
+        <select id="accion" class="form-select" [(ngModel)]="accion" name="accion">
+          <option value="">Todas</option>
+          @for (a of acciones; track a) { <option [value]="a">{{ a }}</option> }
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="desde" class="form-label small mb-1">Desde</label>
+        <input id="desde" type="date" class="form-control" [(ngModel)]="desde" name="desde">
+      </div>
+      <div class="col-md-3">
+        <label for="hasta" class="form-label small mb-1">Hasta</label>
+        <input id="hasta" type="date" class="form-control" [(ngModel)]="hasta" name="hasta">
+      </div>
+      <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-fill"><i class="bi bi-search me-1"></i>Buscar</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="limpiar()">Limpiar</button>
+      </div>
+    </form>
+
+    @if (cargando()) {
+      <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>
+    } @else if (pagina(); as p) {
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle table-listado mb-0">
+          <thead>
+            <tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Detalle</th><th>IP</th></tr>
+          </thead>
+          <tbody>
+            @for (r of p.contenido; track r.idAuditoria) {
+              <tr>
+                <td class="text-nowrap">{{ r.fecha | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+                <td>{{ r.usuario ?? r.emailIntento ?? '—' }}</td>
+                <td><span class="badge {{ color(r.accion) }}">{{ r.accion }}</span></td>
+                <td>{{ r.entidad ?? '—' }}@if (r.idEntidad) { #{{ r.idEntidad }} }</td>
+                <td class="small">{{ r.detalle ?? '—' }}</td>
+                <td class="small text-body-secondary">{{ r.ip ?? '—' }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6" class="text-center text-body-secondary py-4">Sin registros.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-paginador [pagina]="p" (cambiar)="buscar($event)" />
+    }
+  </div>
+</div>
