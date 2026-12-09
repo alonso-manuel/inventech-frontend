@@ -1,0 +1,91 @@
+<h1 class="h3 mb-3">Ajustes de inventario</h1>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-body fw-semibold">Nuevo ajuste</div>
+      <div class="card-body">
+        @if (error()) { <div class="alert alert-danger py-2 small">{{ error() }}</div> }
+
+        <div class="mb-3">
+          <label class="form-label">Producto *</label>
+          @if (producto(); as p) {
+            <div class="input-group">
+              <span class="form-control text-truncate"><span class="font-monospace small text-body-secondary me-1">{{ p.sku }}</span>{{ p.nombre }}</span>
+              <button type="button" class="btn btn-outline-secondary" title="Cambiar" (click)="producto.set(null)">
+                <i class="bi bi-x-lg"></i></button>
+            </div>
+          } @else {
+            <app-buscador-producto (seleccionado)="producto.set($event)" />
+          }
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label for="aAlm" class="form-label">Almacén *</label>
+            <select id="aAlm" class="form-select" [(ngModel)]="idAlmacen">
+              <option [ngValue]="null" disabled>Seleccione...</option>
+              @for (a of almacenes(); track a.idAlmacen) { <option [ngValue]="a.idAlmacen">{{ a.nombre }}</option> }
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label d-block">Tipo *</label>
+            <div class="btn-group w-100" role="group" aria-label="Tipo de ajuste">
+              <input type="radio" class="btn-check" id="aNeg" value="NEGATIVO" [(ngModel)]="tipo" name="tipo">
+              <label class="btn btn-outline-danger" for="aNeg">− Negativo</label>
+              <input type="radio" class="btn-check" id="aPos" value="POSITIVO" [(ngModel)]="tipo" name="tipo">
+              <label class="btn btn-outline-success" for="aPos">+ Positivo</label>
+            </div>
+          </div>
+        </div>
+
+        @if (producto(); as p) {
+          <div class="mb-3">
+            @if (!p.controlaSerie) {
+              <label for="aCant" class="form-label">Cantidad *</label>
+              <input id="aCant" type="number" min="1" class="form-control" style="max-width: 140px" [(ngModel)]="cantidad">
+            } @else if (tipo === 'POSITIVO') {
+              <label for="aSeries" class="form-label">Números de serie nuevos (uno por línea) *</label>
+              <textarea id="aSeries" rows="3" class="form-control font-monospace" [(ngModel)]="seriesTexto"></textarea>
+              <div class="small text-body-secondary">{{ series().length }} series</div>
+            } @else {
+              <label class="form-label">Unidades a dar de baja *</label>
+              <app-selector-unidades [idProducto]="p.idProducto" [idAlmacen]="idAlmacen" [(seleccion)]="idsUnidades" />
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label for="aMot" class="form-label">Motivo *</label>
+          <textarea id="aMot" rows="2" class="form-control" [(ngModel)]="motivo" maxlength="250"
+                    placeholder="Ej.: conteo físico, equipo dañado, hallazgo en almacén"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-primary w-100" [disabled]="guardando()" (click)="guardar()">
+          @if (guardando()) { <span class="spinner-border spinner-border-sm me-1"></span> }Registrar ajuste
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-body fw-semibold">Últimos ajustes</div>
+      <ul class="list-group list-group-flush">
+        @for (m of recientes(); track m.idMovimiento) {
+          <li class="list-group-item">
+            <div class="d-flex justify-content-between">
+              <span><span class="badge me-1" [class.text-bg-success]="m.tipo === 'AJUSTE_POSITIVO'"
+                          [class.text-bg-danger]="m.tipo === 'AJUSTE_NEGATIVO'">{{ m.tipo === 'AJUSTE_POSITIVO' ? '+' : '−' }}{{ m.cantidad }}</span>
+                {{ m.sku }} · {{ m.almacen }}</span>
+              <span class="small text-body-secondary">{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            <div class="small text-body-secondary">{{ m.motivo }} — {{ m.usuario }}</div>
+          </li>
+        } @empty {
+          <li class="list-group-item text-body-secondary">Aún no hay ajustes.</li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>

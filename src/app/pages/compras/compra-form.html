@@ -1,0 +1,118 @@
+<div class="d-flex align-items-center gap-2 mb-3">
+  <a routerLink="/compras" class="btn btn-sm btn-outline-secondary" title="Volver"><i class="bi bi-arrow-left"></i></a>
+  <h1 class="h3 mb-0">Registrar compra</h1>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  @if (error()) { <div class="alert alert-danger py-2">{{ error() }}</div> }
+
+  <div class="card shadow-sm border-0 mb-3">
+    <div class="card-header bg-body fw-semibold">Datos del comprobante</div>
+    <div class="card-body row g-3">
+      <div class="col-md-5">
+        <label for="idProveedor" class="form-label">Proveedor *</label>
+        <select id="idProveedor" class="form-select" formControlName="idProveedor" [class.is-invalid]="invalido('idProveedor')">
+          <option [ngValue]="0" disabled>Seleccione...</option>
+          @for (p of proveedores(); track p.idProveedor) { <option [ngValue]="p.idProveedor">{{ p.ruc }} — {{ p.razonSocial }}</option> }
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label for="idTipo" class="form-label">Comprobante *</label>
+        <select id="idTipo" class="form-select" formControlName="idTipoComprobante" [class.is-invalid]="invalido('idTipoComprobante')">
+          <option [ngValue]="0" disabled>Seleccione...</option>
+          @for (t of tipos(); track t.idTipoComprobante) { <option [ngValue]="t.idTipoComprobante">{{ t.nombre }}</option> }
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="numero" class="form-label">Número *</label>
+        <input id="numero" class="form-control text-uppercase" formControlName="numeroComprobante" placeholder="F001-000123"
+               [class.is-invalid]="invalido('numeroComprobante')">
+      </div>
+      <div class="col-md-2">
+        <label for="fecha" class="form-label">Fecha *</label>
+        <input id="fecha" type="date" class="form-control" formControlName="fechaCompra">
+      </div>
+      <div class="col-md-4">
+        <label for="idAlmacen" class="form-label">Almacén de ingreso *</label>
+        <select id="idAlmacen" class="form-select" formControlName="idAlmacen" [class.is-invalid]="invalido('idAlmacen')">
+          <option [ngValue]="0" disabled>Seleccione...</option>
+          @for (a of almacenes(); track a.idAlmacen) { <option [ngValue]="a.idAlmacen">{{ a.nombre }}</option> }
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="moneda" class="form-label">Moneda</label>
+        <select id="moneda" class="form-select" formControlName="moneda">
+          <option value="PEN">Soles (S/)</option><option value="USD">Dólares (US$)</option>
+        </select>
+      </div>
+      @if (form.controls.moneda.value === 'USD') {
+        <div class="col-md-2">
+          <label for="tc" class="form-label">Tipo de cambio *</label>
+          <input id="tc" type="number" min="0" step="0.0001" class="form-control" formControlName="tipoCambio" placeholder="3.7500">
+        </div>
+      }
+      <div class="col">
+        <label for="obs" class="form-label">Observación</label>
+        <input id="obs" class="form-control" formControlName="observacion">
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-body fw-semibold">Productos</div>
+    <div class="card-body">
+      <app-buscador-producto (seleccionado)="agregar($event)" />
+
+      <div class="table-responsive mt-3">
+        <table class="table align-top table-listado mb-0">
+          <thead>
+            <tr><th>Producto</th><th style="width: 110px">Cantidad</th><th style="width: 150px">Costo unit.</th>
+              <th>Números de serie (uno por línea)</th><th class="text-end">Subtotal</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (l of lineas(); track l.producto.idProducto; let i = $index) {
+              <tr>
+                <td><span class="font-monospace small text-body-secondary">{{ l.producto.sku }}</span><br>{{ l.producto.nombre }}</td>
+                <td><input type="number" min="1" class="form-control form-control-sm" [(ngModel)]="l.cantidad"
+                           [ngModelOptions]="{ standalone: true }" [attr.aria-label]="'Cantidad ' + l.producto.sku"></td>
+                <td><input type="number" min="0" step="0.01" class="form-control form-control-sm" [(ngModel)]="l.costoUnitario"
+                           [ngModelOptions]="{ standalone: true }" [attr.aria-label]="'Costo ' + l.producto.sku"></td>
+                <td>
+                  @if (l.producto.controlaSerie) {
+                    <textarea rows="2" class="form-control form-control-sm font-monospace" [(ngModel)]="l.seriesTexto"
+                              [ngModelOptions]="{ standalone: true }" [attr.aria-label]="'Series ' + l.producto.sku"
+                              [class.is-invalid]="series(l).length !== l.cantidad"></textarea>
+                    <div class="small" [class.text-danger]="series(l).length !== l.cantidad"
+                         [class.text-success]="series(l).length === l.cantidad">
+                      {{ series(l).length }} de {{ l.cantidad }} series
+                    </div>
+                  } @else {
+                    <span class="small text-body-secondary">No controla serie</span>
+                  }
+                </td>
+                <td class="text-end text-nowrap">{{ (l.cantidad || 0) * (l.costoUnitario || 0) | number: '1.2-2' }}</td>
+                <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" title="Quitar" (click)="quitar(i)">
+                  <i class="bi bi-x-lg"></i></button></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6" class="text-center text-body-secondary py-3">Busque y agregue los productos de la compra.</td></tr>
+            }
+          </tbody>
+          @if (lineas().length) {
+            <tfoot>
+              <tr><th colspan="4" class="text-end">Total</th>
+                <th class="text-end text-nowrap">{{ form.controls.moneda.value === 'USD' ? 'US$' : 'S/' }} {{ total() | number: '1.2-2' }}</th><th></th></tr>
+            </tfoot>
+          }
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <a routerLink="/compras" class="btn btn-outline-secondary">Cancelar</a>
+    <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+      @if (guardando()) { <span class="spinner-border spinner-border-sm me-1"></span> }Registrar compra
+    </button>
+  </div>
+</form>

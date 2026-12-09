@@ -1,0 +1,56 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Traslados</h1>
+  @if (puedeRegistrar) {
+    <a routerLink="/traslados/nuevo" class="btn btn-primary"><i class="bi bi-arrow-left-right me-1"></i>Registrar traslado</a>
+  }
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <form class="row g-2 align-items-end mb-3" (ngSubmit)="buscar(0)">
+      <div class="col-md-4">
+        <label class="form-label small mb-1" for="tAlm">Almacén (origen o destino)</label>
+        <select id="tAlm" class="form-select" [(ngModel)]="idAlmacen" name="idAlmacen">
+          <option [ngValue]="null">Todos</option>
+          @for (a of almacenes(); track a.idAlmacen) { <option [ngValue]="a.idAlmacen">{{ a.nombre }}</option> }
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small mb-1" for="tDesde">Desde</label>
+        <input id="tDesde" type="date" class="form-control" [(ngModel)]="desde" name="desde">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small mb-1" for="tHasta">Hasta</label>
+        <input id="tHasta" type="date" class="form-control" [(ngModel)]="hasta" name="hasta">
+      </div>
+      <div class="col-md-2"><button type="submit" class="btn btn-outline-primary w-100"><i class="bi bi-search me-1"></i>Buscar</button></div>
+    </form>
+
+    @if (pagina(); as p) {
+      <div class="table-responsive">
+        <table class="table table-hover align-middle table-listado mb-0">
+          <thead><tr><th>N°</th><th>Fecha</th><th>Origen</th><th></th><th>Destino</th><th class="text-end">Unidades</th>
+            <th>Usuario</th><th></th></tr></thead>
+          <tbody>
+            @for (t of p.contenido; track t.idTraslado) {
+              <tr>
+                <td>{{ t.idTraslado }}</td>
+                <td class="text-nowrap">{{ t.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td>{{ t.almacenOrigen }}</td>
+                <td><i class="bi bi-arrow-right text-body-secondary"></i></td>
+                <td>{{ t.almacenDestino }}</td>
+                <td class="text-end">{{ t.totalUnidades }}</td>
+                <td class="small">{{ t.usuario }}</td>
+                <td class="text-end"><a [routerLink]="['/traslados', t.idTraslado]" class="btn btn-sm btn-outline-secondary"
+                       title="Ver detalle"><i class="bi bi-eye"></i></a></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="8" class="text-center text-body-secondary py-4">No hay traslados.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-paginador [pagina]="p" (cambiar)="buscar($event)" />
+    }
+  </div>
+</div>
