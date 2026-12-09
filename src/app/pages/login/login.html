@@ -1,0 +1,50 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+  <div class="card shadow-sm border-0 login-card">
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4">
+        <i class="bi bi-cpu display-5 text-primary"></i>
+        <h1 class="h3 fw-bold mt-2 mb-1">Inventech</h1>
+        <p class="text-body-secondary mb-0">Gestión de inventario</p>
+      </div>
+
+      @if (sesionExpirada) {
+        <div class="alert alert-warning py-2 small">Su sesión expiró. Vuelva a iniciar sesión.</div>
+      }
+      @if (error()) {
+        <div class="alert alert-danger py-2 small" role="alert">{{ error() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+        <div class="mb-3">
+          <label for="email" class="form-label">Correo</label>
+          <input id="email" type="email" class="form-control" formControlName="email"
+                 autocomplete="username" placeholder="usuario@inventech.pe"
+                 [class.is-invalid]="invalido('email')">
+          <div class="invalid-feedback">Ingrese un correo válido.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="form-label">Contraseña</label>
+          <div class="input-group has-validation">
+            <input id="password" class="form-control" formControlName="password"
+                   [type]="verPassword() ? 'text' : 'password'" autocomplete="current-password"
+                   [class.is-invalid]="invalido('password')">
+            <button type="button" class="btn btn-outline-secondary" (click)="verPassword.set(!verPassword())"
+                    [attr.aria-label]="verPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+              <i class="bi" [class.bi-eye]="!verPassword()" [class.bi-eye-slash]="verPassword()"></i>
+            </button>
+            <div class="invalid-feedback">Ingrese su contraseña.</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="cargando()">
+          @if (cargando()) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Ingresando...
+          } @else {
+            Ingresar
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
