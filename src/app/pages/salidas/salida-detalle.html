@@ -1,0 +1,100 @@
+<div class="d-flex align-items-center gap-2 mb-3">
+  <a routerLink="/salidas" class="btn btn-sm btn-outline-secondary" title="Volver"><i class="bi bi-arrow-left"></i></a>
+  <h1 class="h3 mb-0">Salida N° {{ id() }}</h1>
+</div>
+
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+@if (salida(); as s) {
+  <div class="card shadow-sm border-0 mb-3">
+    <div class="card-body d-flex flex-wrap justify-content-between gap-2">
+      <div>
+        <div><span class="badge text-bg-info me-1">{{ s.tipo }}</span> desde <strong>{{ s.almacen }}</strong></div>
+        <div class="small mt-1">Documento: {{ s.documentoReferencia ?? '—' }} · Destinatario: {{ s.destinatario ?? '—' }}</div>
+        <div class="small text-body-secondary">Registrada por {{ s.usuario }} el {{ s.fechaSalida | date: 'dd/MM/yyyy HH:mm' }}</div>
+        @if (s.observacion) { <div class="small mt-1">{{ s.observacion }}</div> }
+      </div>
+      <div class="text-end">
+        <span class="badge fs-6 mb-2" [class.text-bg-success]="s.estado === 'REGISTRADA'"
+              [class.text-bg-danger]="s.estado === 'ANULADA'">{{ s.estado }}</span>
+        @if (puedeAnular && s.estado === 'REGISTRADA') {
+          <div><button type="button" class="btn btn-sm btn-outline-danger"
+                       (click)="anulando.set(true); errorModal.set(null); motivoAnulacion = ''">
+            <i class="bi bi-x-octagon me-1"></i>Anular salida</button></div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table align-middle table-listado mb-0">
+        <thead><tr><th>Producto</th><th>Número de serie</th><th class="text-end">Cantidad</th>
+          <th class="text-end">Devuelto</th><th></th></tr></thead>
+        <tbody>
+          @for (d of s.detalles; track d.idDetalleSalida) {
+            <tr>
+              <td><span class="font-monospace small text-body-secondary">{{ d.sku }}</span><br>{{ d.producto }}</td>
+              <td class="font-monospace">{{ d.numeroSerie ?? '—' }}</td>
+              <td class="text-end">{{ d.cantidad }}</td>
+              <td class="text-end">{{ d.cantidadDevuelta }}</td>
+              <td class="text-end">
+                @if (puedeDevolver && s.estado === 'REGISTRADA' && pendiente(d) > 0) {
+                  <button type="button" class="btn btn-sm btn-outline-warning" (click)="abrirDevolucion(d)">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Devolver</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+@if (devolviendo(); as d) {
+  <app-modal titulo="Registrar devolución" (cerrar)="devolviendo.set(null)">
+    <p class="small mb-3">{{ d.sku }} — {{ d.producto }} @if (d.numeroSerie) { · serie <span class="font-monospace">{{ d.numeroSerie }}</span> }</p>
+    @if (errorModal()) { <div class="alert alert-danger py-2 small">{{ errorModal() }}</div> }
+    <div class="row g-3">
+      <div class="col-6">
+        <label for="dCant" class="form-label">Cantidad</label>
+        <input id="dCant" type="number" min="1" [max]="pendiente(d)" class="form-control" [(ngModel)]="dev.cantidad"
+               [disabled]="d.idUnidad !== null">
+      </div>
+      <div class="col-6">
+        <label for="dDest" class="form-label">Destino</label>
+        <select id="dDest" class="form-select" [(ngModel)]="dev.destino">
+          <option value="REINGRESO">Reingreso al stock</option><option value="BAJA">Baja (se descarta)</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <label for="dAlm" class="form-label">Almacén que recibe</label>
+        <select id="dAlm" class="form-select" [(ngModel)]="dev.idAlmacen">
+          @for (a of almacenes(); track a.idAlmacen) { <option [ngValue]="a.idAlmacen">{{ a.nombre }}</option> }
+        </select>
+      </div>
+      <div class="col-12">
+        <label for="dMot" class="form-label">Motivo *</label>
+        <textarea id="dMot" rows="2" class="form-control" [(ngModel)]="dev.motivo" maxlength="300"></textarea>
+      </div>
+    </div>
+    <div class="d-flex justify-content-end gap-2 mt-3">
+      <button type="button" class="btn btn-outline-secondary" (click)="devolviendo.set(null)">Cancelar</button>
+      <button type="button" class="btn btn-warning" (click)="devolver()">Registrar devolución</button>
+    </div>
+  </app-modal>
+}
+
+@if (anulando()) {
+  <app-modal titulo="Anular salida" (cerrar)="anulando.set(false)">
+    <p class="small">El stock vuelve al almacén y las unidades quedan disponibles. No es posible si ya hay devoluciones.</p>
+    @if (errorModal()) { <div class="alert alert-danger py-2 small">{{ errorModal() }}</div> }
+    <label for="mAnul" class="form-label">Motivo *</label>
+    <textarea id="mAnul" rows="2" class="form-control mb-3" [(ngModel)]="motivoAnulacion" maxlength="250"></textarea>
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-outline-secondary" (click)="anulando.set(false)">Cancelar</button>
+      <button type="button" class="btn btn-danger" (click)="anular()">Anular</button>
+    </div>
+  </app-modal>
+}

@@ -1,0 +1,77 @@
+<h1 class="h3 mb-3">Kardex</h1>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <div class="row g-2 align-items-end mb-3">
+      <div class="col-lg-5">
+        <label class="form-label small mb-1">Producto</label>
+        @if (producto(); as p) {
+          <div class="input-group">
+            <span class="form-control text-truncate"><span class="font-monospace small text-body-secondary me-1">{{ p.sku }}</span>{{ p.nombre }}</span>
+            <button type="button" class="btn btn-outline-secondary" title="Quitar filtro" (click)="elegirProducto(null)">
+              <i class="bi bi-x-lg"></i></button>
+          </div>
+        } @else {
+          <app-buscador-producto placeholder="Todos los productos (buscar para filtrar)..." (seleccionado)="elegirProducto($event)" />
+        }
+      </div>
+      <div class="col-6 col-lg-2">
+        <label class="form-label small mb-1" for="kAlm">Almacén</label>
+        <select id="kAlm" class="form-select" [(ngModel)]="almacen" (ngModelChange)="buscar(0)">
+          <option [ngValue]="null">Todos</option>
+          @for (a of almacenes(); track a.idAlmacen) { <option [ngValue]="a.idAlmacen">{{ a.nombre }}</option> }
+        </select>
+      </div>
+      <div class="col-6 col-lg-2">
+        <label class="form-label small mb-1" for="kTipo">Tipo</label>
+        <select id="kTipo" class="form-select" [(ngModel)]="tipo" (ngModelChange)="buscar(0)">
+          <option value="">Todos</option>
+          @for (t of listaTipos; track t.clave) { <option [value]="t.clave">{{ t.texto }}</option> }
+        </select>
+      </div>
+      <div class="col-6 col-lg-1">
+        <label class="form-label small mb-1" for="kDesde">Desde</label>
+        <input id="kDesde" type="date" class="form-control form-control-sm" [(ngModel)]="desde" (change)="buscar(0)">
+      </div>
+      <div class="col-6 col-lg-1">
+        <label class="form-label small mb-1" for="kHasta">Hasta</label>
+        <input id="kHasta" type="date" class="form-control form-control-sm" [(ngModel)]="hasta" (change)="buscar(0)">
+      </div>
+      <div class="col-lg-1"><button type="button" class="btn btn-outline-primary w-100" (click)="buscar(0)" title="Actualizar">
+        <i class="bi bi-arrow-clockwise"></i></button></div>
+    </div>
+
+    @if (pagina(); as p) {
+      <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle table-listado mb-0">
+          <thead>
+            <tr><th>Fecha</th><th>Producto</th><th>Almacén</th><th>Tipo</th><th class="text-end">Entrada</th>
+              <th class="text-end">Salida</th><th class="text-end">Saldo</th><th class="text-end">Costo S/</th>
+              <th>Documento</th><th>Motivo</th><th>Usuario</th></tr>
+          </thead>
+          <tbody>
+            @for (m of p.contenido; track m.idMovimiento) {
+              <tr>
+                <td class="text-nowrap small">{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td><span class="font-monospace small text-body-secondary">{{ m.sku }}</span><br><span class="small">{{ m.producto }}</span></td>
+                <td class="small">{{ m.almacen }}</td>
+                <td><span class="badge" [class.text-bg-success]="tipos[m.tipo].entrada"
+                          [class.text-bg-danger]="!tipos[m.tipo].entrada">{{ tipos[m.tipo].texto }}</span></td>
+                <td class="text-end text-success">{{ tipos[m.tipo].entrada ? m.cantidad : '' }}</td>
+                <td class="text-end text-danger">{{ tipos[m.tipo].entrada ? '' : m.cantidad }}</td>
+                <td class="text-end fw-semibold" [title]="'Antes: ' + m.stockAnterior">{{ m.stockResultante }}</td>
+                <td class="text-end small">{{ m.costoUnitario !== null ? (m.costoUnitario | number: '1.2-2') : '' }}</td>
+                <td class="small text-nowrap">{{ m.documento }}</td>
+                <td class="small">{{ m.motivo ?? '' }}</td>
+                <td class="small">{{ m.usuario }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="11" class="text-center text-body-secondary py-4">Sin movimientos.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-paginador [pagina]="p" (cambiar)="buscar($event)" />
+    }
+  </div>
+</div>

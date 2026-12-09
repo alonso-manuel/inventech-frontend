@@ -1,0 +1,65 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Compras</h1>
+  @if (puedeRegistrar) {
+    <a routerLink="/compras/nueva" class="btn btn-primary"><i class="bi bi-cart-plus me-1"></i>Registrar compra</a>
+  }
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <form class="row g-2 align-items-end mb-3" (ngSubmit)="buscar(0)">
+      <div class="col-md-4">
+        <label class="form-label small mb-1" for="fProv">Proveedor</label>
+        <select id="fProv" class="form-select" [(ngModel)]="idProveedor" name="idProveedor">
+          <option [ngValue]="null">Todos</option>
+          @for (p of proveedores(); track p.idProveedor) { <option [ngValue]="p.idProveedor">{{ p.razonSocial }}</option> }
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small mb-1" for="fEstado">Estado</label>
+        <select id="fEstado" class="form-select" [(ngModel)]="estado" name="estado">
+          <option value="">Todos</option><option value="REGISTRADA">Registrada</option><option value="ANULADA">Anulada</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small mb-1" for="fDesde">Desde</label>
+        <input id="fDesde" type="date" class="form-control" [(ngModel)]="desde" name="desde">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label small mb-1" for="fHasta">Hasta</label>
+        <input id="fHasta" type="date" class="form-control" [(ngModel)]="hasta" name="hasta">
+      </div>
+      <div class="col-md-2"><button type="submit" class="btn btn-outline-primary w-100"><i class="bi bi-search me-1"></i>Buscar</button></div>
+    </form>
+
+    @if (pagina(); as p) {
+      <div class="table-responsive" [class.opacity-50]="cargando()">
+        <table class="table table-hover align-middle table-listado mb-0">
+          <thead>
+            <tr><th>N°</th><th>Fecha</th><th>Proveedor</th><th>Comprobante</th><th>Almacén</th>
+              <th class="text-end">Total</th><th>Estado</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (c of p.contenido; track c.idCompra) {
+              <tr>
+                <td>{{ c.idCompra }}</td>
+                <td class="text-nowrap">{{ c.fechaCompra | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ c.proveedor }}<div class="small text-body-secondary font-monospace">{{ c.rucProveedor }}</div></td>
+                <td class="small">{{ c.tipoComprobante }}<br>{{ c.numeroComprobante }}</td>
+                <td>{{ c.almacen }}</td>
+                <td class="text-end text-nowrap">{{ c.moneda === 'USD' ? 'US$' : 'S/' }} {{ c.total | number: '1.2-2' }}</td>
+                <td><span class="badge" [class.text-bg-success]="c.estado === 'REGISTRADA'"
+                          [class.text-bg-danger]="c.estado === 'ANULADA'">{{ c.estado }}</span></td>
+                <td class="text-end"><a [routerLink]="['/compras', c.idCompra]" class="btn btn-sm btn-outline-secondary"
+                       title="Ver detalle"><i class="bi bi-eye"></i></a></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="8" class="text-center text-body-secondary py-4">No hay compras.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-paginador [pagina]="p" (cambiar)="buscar($event)" />
+    }
+  </div>
+</div>
