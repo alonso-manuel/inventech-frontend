@@ -1,0 +1,80 @@
+<div class="d-flex align-items-center gap-2 mb-3">
+  <a routerLink="/productos" class="btn btn-sm btn-outline-secondary" title="Volver"><i class="bi bi-arrow-left"></i></a>
+  <h1 class="h3 mb-0">Detalle del producto</h1>
+</div>
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (producto(); as p) {
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <span class="font-monospace text-body-secondary small">{{ p.sku }}</span>
+              <h2 class="h4 mb-1">{{ p.nombre }}</h2>
+              <div class="text-body-secondary">{{ p.marca }} · {{ p.categoria }} / {{ p.subcategoria }}</div>
+            </div>
+            <div class="text-end">
+              <span class="badge mb-2" [class.text-bg-success]="p.activo" [class.text-bg-secondary]="!p.activo">
+                {{ p.activo ? 'Activo' : 'Inactivo' }}</span>
+              @if (puedeEditar) {
+                <div><a [routerLink]="['/productos', p.idProducto, 'editar']" class="btn btn-sm btn-primary">
+                  <i class="bi bi-pencil me-1"></i>Editar</a></div>
+              }
+            </div>
+          </div>
+          @if (p.descripcion) { <p class="mt-3 mb-0">{{ p.descripcion }}</p> }
+          <dl class="row mt-3 mb-0 small">
+            <dt class="col-sm-4">Modelo</dt><dd class="col-sm-8">{{ p.modelo ?? '—' }}</dd>
+            <dt class="col-sm-4">Número de parte</dt><dd class="col-sm-8">{{ p.numeroParte ?? '—' }}</dd>
+            <dt class="col-sm-4">UPC</dt><dd class="col-sm-8">{{ p.upc ?? '—' }}</dd>
+            <dt class="col-sm-4">Precio referencial</dt>
+            <dd class="col-sm-8">{{ p.precioReferenciaUsd !== null ? 'US$ ' + (p.precioReferenciaUsd | number: '1.2-2') : '—' }}</dd>
+            <dt class="col-sm-4">Garantía</dt><dd class="col-sm-8">{{ p.garantiaMeses }} meses</dd>
+            <dt class="col-sm-4">Stock mínimo</dt><dd class="col-sm-8">{{ p.stockMinimo }}</dd>
+            <dt class="col-sm-4">Número de serie</dt><dd class="col-sm-8">{{ p.controlaSerie ? 'Sí, por unidad' : 'No' }}</dd>
+            <dt class="col-sm-4">Registrado</dt><dd class="col-sm-8">{{ p.fechaCreacion | date: 'dd/MM/yyyy' }}</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-body fw-semibold">Ficha técnica</div>
+        <ul class="list-group list-group-flush">
+          @for (c of p.caracteristicas; track c.idCaracteristica) {
+            <li class="list-group-item d-flex justify-content-between gap-3">
+              <span class="text-body-secondary">{{ c.caracteristica }}</span><span class="text-end">{{ c.valor }}</span>
+            </li>
+          } @empty {
+            <li class="list-group-item text-body-secondary">Sin características registradas.</li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-body d-flex justify-content-between">
+          <span class="fw-semibold">Stock por almacén</span>
+          <span class="badge" [class.text-bg-danger]="stockTotal() <= p.stockMinimo"
+                [class.text-bg-success]="stockTotal() > p.stockMinimo">Total: {{ stockTotal() }}</span>
+        </div>
+        <ul class="list-group list-group-flush">
+          @for (i of stock(); track i.idInventario) {
+            <li class="list-group-item d-flex justify-content-between">
+              <span>{{ i.almacen }}</span><span class="fw-semibold">{{ i.stock }}</span>
+            </li>
+          } @empty {
+            <li class="list-group-item text-body-secondary">Aún no tiene stock en ningún almacén.</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+} @else if (!error()) {
+  <div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>
+}

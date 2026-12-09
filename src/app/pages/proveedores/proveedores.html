@@ -1,0 +1,98 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Proveedores</h1>
+  @if (puedeEditar) {
+    <button type="button" class="btn btn-primary" (click)="nuevo()"><i class="bi bi-plus-lg me-1"></i>Nuevo proveedor</button>
+  }
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <input type="search" class="form-control mb-3" placeholder="Buscar por RUC, razón social o nombre comercial..."
+           aria-label="Buscar proveedor" (input)="buscar($any($event.target).value)">
+
+    @if (cargando()) {
+      <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>
+    } @else {
+      <div class="table-responsive">
+        <table class="table table-hover align-middle table-listado mb-0">
+          <thead>
+            <tr>
+              <th>RUC</th><th>Razón social</th><th>Nombre comercial</th><th>Teléfono</th><th>Correo</th><th>Estado</th>
+              @if (puedeEditar) { <th class="text-end">Acciones</th> }
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of items(); track p.idProveedor) {
+              <tr>
+                <td class="font-monospace">{{ p.ruc }}</td>
+                <td>{{ p.razonSocial }}</td>
+                <td>{{ p.nombreComercial ?? '—' }}</td>
+                <td>{{ p.telefono ?? '—' }}</td>
+                <td>{{ p.email ?? '—' }}</td>
+                <td><span class="badge" [class.text-bg-success]="p.activo" [class.text-bg-secondary]="!p.activo">
+                  {{ p.activo ? 'Activo' : 'Inactivo' }}</span></td>
+                @if (puedeEditar) {
+                  <td class="text-end text-nowrap">
+                    <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Editar" (click)="editar(p)">
+                      <i class="bi bi-pencil"></i></button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar" (click)="eliminar(p)">
+                      <i class="bi bi-trash"></i></button>
+                  </td>
+                }
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="text-center text-body-secondary py-4">No hay proveedores.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
+
+@if (editando() !== null) {
+  <app-modal [titulo]="editando() ? 'Editar proveedor' : 'Nuevo proveedor'" tamano="lg" (cerrar)="editando.set(null)">
+    <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+      @if (errorForm()) { <div class="alert alert-danger py-2 small">{{ errorForm() }}</div> }
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="ruc" class="form-label">RUC *</label>
+          <input id="ruc" class="form-control" formControlName="ruc" maxlength="11" [class.is-invalid]="invalido('ruc')">
+          <div class="invalid-feedback">11 dígitos que empiecen con 10, 15, 17 o 20.</div>
+        </div>
+        <div class="col-md-8">
+          <label for="razonSocial" class="form-label">Razón social *</label>
+          <input id="razonSocial" class="form-control" formControlName="razonSocial" [class.is-invalid]="invalido('razonSocial')">
+          <div class="invalid-feedback">La razón social es obligatoria.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="nombreComercial" class="form-label">Nombre comercial</label>
+          <input id="nombreComercial" class="form-control" formControlName="nombreComercial">
+        </div>
+        <div class="col-md-6">
+          <label for="telefono" class="form-label">Teléfono</label>
+          <input id="telefono" class="form-control" formControlName="telefono">
+        </div>
+        <div class="col-md-6">
+          <label for="email" class="form-label">Correo</label>
+          <input id="email" type="email" class="form-control" formControlName="email" [class.is-invalid]="invalido('email')">
+          <div class="invalid-feedback">Correo no válido.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="direccion" class="form-label">Dirección</label>
+          <input id="direccion" class="form-control" formControlName="direccion">
+        </div>
+        <div class="col-12">
+          <div class="form-check form-switch">
+            <input id="provActivo" type="checkbox" class="form-check-input" formControlName="activo">
+            <label for="provActivo" class="form-check-label">Activo</label>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-outline-secondary" (click)="editando.set(null)">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="guardando()">Guardar</button>
+      </div>
+    </form>
+  </app-modal>
+}
