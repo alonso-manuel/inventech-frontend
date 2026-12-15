@@ -1,9 +1,11 @@
 import { Component, computed, input, output } from '@angular/core';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Pagina } from '../models/pagina';
 
 /** Controles de paginación para las respuestas paginadas del backend. */
 @Component({
   selector: 'app-paginador',
+  imports: [LucideDynamicIcon],
   template: `
     @if (pagina(); as p) {
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
@@ -19,15 +21,18 @@ import { Pagina } from '../models/pagina';
           <nav aria-label="Paginación">
             <ul class="pagination pagination-sm mb-0">
               <li class="page-item" [class.disabled]="p.pagina === 0">
-                <button type="button" class="page-link" (click)="ir(p.pagina - 1)" aria-label="Anterior">&laquo;</button>
+                <button type="button" class="page-link" (click)="ir(p.pagina - 1)" aria-label="Anterior"
+                        [disabled]="p.pagina === 0"><svg lucideIcon="ChevronLeft"></svg></button>
               </li>
               @for (n of numeros(); track n) {
                 <li class="page-item" [class.active]="n === p.pagina">
-                  <button type="button" class="page-link" (click)="ir(n)">{{ n + 1 }}</button>
+                  <button type="button" class="page-link" (click)="ir(n)"
+                          [attr.aria-current]="n === p.pagina ? 'page' : null">{{ n + 1 }}</button>
                 </li>
               }
               <li class="page-item" [class.disabled]="p.pagina >= p.totalPaginas - 1">
-                <button type="button" class="page-link" (click)="ir(p.pagina + 1)" aria-label="Siguiente">&raquo;</button>
+                <button type="button" class="page-link" (click)="ir(p.pagina + 1)" aria-label="Siguiente"
+                        [disabled]="p.pagina >= p.totalPaginas - 1"><svg lucideIcon="ChevronRight"></svg></button>
               </li>
             </ul>
           </nav>

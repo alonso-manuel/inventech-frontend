@@ -1,5 +1,5 @@
 <div class="d-flex align-items-center gap-2 mb-3">
-  <a routerLink="/productos" class="btn btn-sm btn-outline-secondary" title="Volver"><i class="bi bi-arrow-left"></i></a>
+  <a routerLink="/productos" class="btn btn-sm btn-outline-secondary" title="Volver"><svg lucideIcon="ArrowLeft"></svg></a>
   <h1 class="h3 mb-0">{{ id() ? 'Editar producto' : 'Nuevo producto' }}</h1>
 </div>
 
@@ -8,12 +8,12 @@
 
   <div class="row g-3">
     <div class="col-lg-7">
-      <div class="card shadow-sm border-0">
+      <div class="card">
         <div class="card-header bg-body fw-semibold">Datos generales</div>
         <div class="card-body row g-3">
           <div class="col-md-4">
             <label for="sku" class="form-label">SKU *</label>
-            <input id="sku" class="form-control text-uppercase" formControlName="sku" [class.is-invalid]="invalido('sku')">
+            <input id="sku" class="form-control text-uppercase font-monospace" formControlName="sku" [class.is-invalid]="invalido('sku')">
             <div class="invalid-feedback">Obligatorio (máximo 20).</div>
           </div>
           <div class="col-md-8">
@@ -56,15 +56,15 @@
           </div>
           <div class="col-md-6">
             <label for="numeroParte" class="form-label">Número de parte</label>
-            <input id="numeroParte" class="form-control" formControlName="numeroParte">
+            <input id="numeroParte" class="form-control font-monospace" formControlName="numeroParte">
           </div>
           <div class="col-md-6">
             <label for="upc" class="form-label">UPC</label>
-            <input id="upc" class="form-control" formControlName="upc" maxlength="13">
+            <input id="upc" class="form-control font-monospace" formControlName="upc" maxlength="13">
           </div>
           <div class="col-md-4">
             <label for="precio" class="form-label">Precio referencial (US$)</label>
-            <input id="precio" type="number" min="0" step="0.01" class="form-control" formControlName="precioReferenciaUsd"
+            <input id="precio" type="number" min="0" step="0.01" class="form-control font-monospace" formControlName="precioReferenciaUsd"
                    [class.is-invalid]="invalido('precioReferenciaUsd')">
           </div>
           <div class="col-md-4">
@@ -81,7 +81,7 @@
             <label for="descripcion" class="form-label">Descripción</label>
             <textarea id="descripcion" rows="3" class="form-control" formControlName="descripcion"></textarea>
           </div>
-          <div class="col-12 d-flex gap-4">
+          <div class="col-12 d-flex flex-wrap gap-3">
             <div class="form-check form-switch">
               <input id="controlaSerie" type="checkbox" class="form-check-input" formControlName="controlaSerie">
               <label for="controlaSerie" class="form-check-label">Controla número de serie</label>
@@ -96,7 +96,7 @@
     </div>
 
     <div class="col-lg-5">
-      <div class="card shadow-sm border-0">
+      <div class="card">
         <div class="card-header bg-body fw-semibold">Ficha técnica</div>
         <div class="card-body" formArrayName="ficha">
           @for (campo of ficha.controls; track $index) {

@@ -1,5 +1,7 @@
 import { Component, DestroyRef, inject, input, output, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from './icono-producto';
 import { Subject, debounceTime, distinctUntilChanged, of, switchMap } from 'rxjs';
 import { Producto, ProductoResumen } from '../models/catalogo';
 import { ProductoApi } from '../services/producto-api';
@@ -10,10 +12,11 @@ import { ProductoApi } from '../services/producto-api';
  */
 @Component({
   selector: 'app-buscador-producto',
+  imports: [IconoProducto, LucideDynamicIcon],
   template: `
     <div class="position-relative">
       <div class="input-group">
-        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <span class="input-group-text"><svg lucideIcon="Search"></svg></span>
         <input type="search" class="form-control" [placeholder]="placeholder()" [value]="texto()"
                (input)="escribir($any($event.target).value)" (keydown.escape)="resultados.set([])"
                aria-label="Buscar producto" autocomplete="off">
@@ -21,7 +24,8 @@ import { ProductoApi } from '../services/producto-api';
       @if (resultados().length) {
         <div class="list-group position-absolute w-100 shadow mt-1 z-3 overflow-auto" style="max-height: 300px">
           @for (p of resultados(); track p.idProducto) {
-            <button type="button" class="list-group-item list-group-item-action" (click)="elegir(p)">
+            <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-2 flex-wrap" (click)="elegir(p)">
+              <app-icono-producto [categoria]="p.categoria" [subcategoria]="p.subcategoria" />
               <span class="font-monospace small text-body-secondary me-2">{{ p.sku }}</span>{{ p.nombre }}
               <span class="small text-body-secondary"> · {{ p.marca }}</span>
             </button>

@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { Devolucion } from '../../models/operaciones';
 import { Pagina } from '../../models/pagina';
 import { DevolucionApi } from '../../services/devolucion-api';
@@ -12,13 +14,13 @@ import { Paginador } from '../../shared/paginador';
 /** Historial de devoluciones. Se registran desde el detalle de cada salida. */
 @Component({
   selector: 'app-devoluciones',
-  imports: [FormsModule, RouterLink, DatePipe, Paginador],
+  imports: [FormsModule, RouterLink, DatePipe, Paginador, IconoProducto, LucideDynamicIcon],
   template: `
-    <h1 class="h3 mb-1">Devoluciones</h1>
+    <h1 class="h3 mb-1"><span class="icono-caja violeta"><svg lucideIcon="Undo2"></svg></span> Devoluciones</h1>
     <p class="text-body-secondary small mb-3">
       Para registrar una devolución, abra la <a routerLink="/salidas">salida</a> correspondiente y use "Devolver" en la línea.
     </p>
-    <div class="card shadow-sm border-0">
+    <div class="card">
       <div class="card-body">
         <form class="row g-2 align-items-end mb-3" (ngSubmit)="buscar(0)">
           <div class="col-md-4">
@@ -29,7 +31,7 @@ import { Paginador } from '../../shared/paginador';
             <label class="form-label small mb-1" for="dHasta">Hasta</label>
             <input id="dHasta" type="date" class="form-control" [(ngModel)]="hasta" name="hasta">
           </div>
-          <div class="col-md-4"><button type="submit" class="btn btn-outline-primary w-100"><i class="bi bi-search me-1"></i>Buscar</button></div>
+          <div class="col-md-4"><button type="submit" class="btn btn-outline-primary w-100"><svg lucideIcon="Search"></svg>Buscar</button></div>
         </form>
         @if (pagina(); as p) {
           <div class="table-responsive">
@@ -39,10 +41,18 @@ import { Paginador } from '../../shared/paginador';
               <tbody>
                 @for (d of p.contenido; track d.idDevolucion) {
                   <tr>
-                    <td>{{ d.idDevolucion }}</td>
+                    <td class="font-monospace">{{ d.idDevolucion }}</td>
                     <td class="text-nowrap">{{ d.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
-                    <td><a [routerLink]="['/salidas', d.idSalida]">#{{ d.idSalida }}</a></td>
-                    <td><span class="font-monospace small text-body-secondary">{{ d.sku }}</span><br>{{ d.producto }}</td>
+                    <td class="font-monospace"><a [routerLink]="['/salidas', d.idSalida]">#{{ d.idSalida }}</a></td>
+                    <td>
+                      <div class="producto-celda">
+                        <app-icono-producto />
+                        <div>
+                          <span class="font-monospace text-body-secondary">{{ d.sku }}</span><br>
+                          {{ d.producto }}
+                        </div>
+                      </div>
+                    </td>
                     <td class="font-monospace small">{{ d.numeroSerie ?? '—' }}</td>
                     <td class="text-end">{{ d.cantidad }}</td>
                     <td><span class="badge" [class.text-bg-success]="d.destino === 'REINGRESO'"

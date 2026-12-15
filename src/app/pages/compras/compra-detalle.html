@@ -1,36 +1,36 @@
 <div class="d-flex align-items-center gap-2 mb-3">
-  <a routerLink="/compras" class="btn btn-sm btn-outline-secondary" title="Volver"><i class="bi bi-arrow-left"></i></a>
-  <h1 class="h3 mb-0">Compra N° {{ id() }}</h1>
+  <a routerLink="/compras" class="btn btn-sm btn-outline-secondary" title="Volver"><svg lucideIcon="ArrowLeft"></svg></a>
+  <h1 class="h3 mb-0">Compra N° <span class="font-monospace">{{ id() }}</span></h1>
 </div>
 
 @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
 
 @if (compra(); as c) {
-  <div class="card shadow-sm border-0 mb-3">
+  <div class="card mb-3">
     <div class="card-body">
       <div class="d-flex flex-wrap justify-content-between gap-2">
         <div>
           <div class="fw-semibold">{{ c.proveedor }} <span class="font-monospace small text-body-secondary">{{ c.rucProveedor }}</span></div>
-          <div>{{ c.tipoComprobante }} {{ c.numeroComprobante }} · {{ c.fechaCompra | date: 'dd/MM/yyyy' }}</div>
+          <div>{{ c.tipoComprobante }} <span class="font-monospace">{{ c.numeroComprobante }}</span> · {{ c.fechaCompra | date: 'dd/MM/yyyy' }}</div>
           <div class="small text-body-secondary">
             Ingresó a {{ c.almacen }} · registrado por {{ c.usuario }} el {{ c.fechaRegistro | date: 'dd/MM/yyyy HH:mm' }}
           </div>
-          @if (c.moneda === 'USD') { <div class="small">Tipo de cambio: {{ c.tipoCambio }}</div> }
+          @if (c.moneda === 'USD') { <div class="small">Tipo de cambio: <span class="font-monospace">{{ c.tipoCambio }}</span></div> }
           @if (c.observacion) { <div class="small mt-1">{{ c.observacion }}</div> }
         </div>
         <div class="text-end">
-          <span class="badge fs-6 mb-2" [class.text-bg-success]="c.estado === 'REGISTRADA'"
-                [class.text-bg-danger]="c.estado === 'ANULADA'">{{ c.estado }}</span>
+          <span class="badge mb-2" [class.registrada]="c.estado === 'REGISTRADA'"
+                [class.anulada]="c.estado === 'ANULADA'">{{ c.estado }}</span>
           @if (puedeAnular && c.estado === 'REGISTRADA') {
             <div><button type="button" class="btn btn-sm btn-outline-danger" (click)="anulando.set(true); errorAnular.set(null)">
-              <i class="bi bi-x-octagon me-1"></i>Anular compra</button></div>
+              <svg lucideIcon="OctagonX"></svg>Anular compra</button></div>
           }
         </div>
       </div>
     </div>
   </div>
 
-  <div class="card shadow-sm border-0">
+  <div class="card">
     <div class="table-responsive">
       <table class="table align-top table-listado mb-0">
         <thead><tr><th>Producto</th><th class="text-end">Cantidad</th><th class="text-end">Costo unit.</th>
@@ -38,10 +38,18 @@
         <tbody>
           @for (d of c.detalles; track d.idDetalleCompra) {
             <tr>
-              <td><span class="font-monospace small text-body-secondary">{{ d.sku }}</span><br>{{ d.producto }}</td>
+              <td>
+                <div class="producto-celda">
+                  <app-icono-producto />
+                  <div>
+                    <span class="font-monospace text-body-secondary">{{ d.sku }}</span><br>
+                    {{ d.producto }}
+                  </div>
+                </div>
+              </td>
               <td class="text-end">{{ d.cantidad }}</td>
-              <td class="text-end">{{ d.costoUnitario | number: '1.2-2' }}</td>
-              <td class="text-end">{{ d.subtotal | number: '1.2-2' }}</td>
+              <td class="text-end font-monospace">{{ d.costoUnitario | number: '1.2-2' }}</td>
+              <td class="text-end font-monospace">{{ d.subtotal | number: '1.2-2' }}</td>
               <td>
                 @for (s of d.series; track s) { <span class="badge text-bg-light border font-monospace me-1">{{ s }}</span> }
                 @empty { <span class="text-body-secondary small">—</span> }
@@ -50,7 +58,7 @@
           }
         </tbody>
         <tfoot><tr><th colspan="3" class="text-end">Total</th>
-          <th class="text-end">{{ c.moneda === 'USD' ? 'US$' : 'S/' }} {{ c.total | number: '1.2-2' }}</th><th></th></tr></tfoot>
+          <th class="text-end font-monospace">{{ c.moneda === 'USD' ? 'US$' : 'S/' }} {{ c.total | number: '1.2-2' }}</th><th></th></tr></tfoot>
       </table>
     </div>
   </div>

@@ -1,6 +1,8 @@
 import { Component, inject, input, numberAttribute, OnInit, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { Inventario } from '../../models/almacen';
 import { Producto } from '../../models/catalogo';
 import { Sesion } from '../../security/sesion';
@@ -11,7 +13,7 @@ import { mensajeError } from '../../shared/mensaje-error';
 /** Detalle de un producto: datos, ficha técnica y stock por almacén. */
 @Component({
   selector: 'app-producto-detalle',
-  imports: [RouterLink, DecimalPipe, DatePipe],
+  imports: [RouterLink, DecimalPipe, DatePipe, IconoProducto, LucideDynamicIcon],
   templateUrl: './producto-detalle.html',
 })
 export class ProductoDetalle implements OnInit {

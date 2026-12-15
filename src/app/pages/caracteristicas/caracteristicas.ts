@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Caracteristica } from '../../models/catalogo';
 import { Sesion } from '../../security/sesion';
 import { CaracteristicaApi } from '../../services/caracteristica-api';
@@ -11,7 +12,7 @@ import { Notificador } from '../../shared/notificador';
 /** Mantenimiento de características: listar (GET), crear (POST), editar (PUT) y eliminar (DELETE). */
 @Component({
   selector: 'app-caracteristicas',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, Modal, LucideDynamicIcon],
   templateUrl: './caracteristicas.html',
 })
 export class Caracteristicas {

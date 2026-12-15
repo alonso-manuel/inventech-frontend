@@ -2,6 +2,8 @@ import { Component, inject, input, numberAttribute, OnInit, signal } from '@angu
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { ROLES_GESTION } from '../../layout/menu';
 import { Compra } from '../../models/operaciones';
 import { Sesion } from '../../security/sesion';
@@ -13,7 +15,15 @@ import { Notificador } from '../../shared/notificador';
 /** Detalle de una compra con sus números de serie. ADMIN y GERENTE pueden anularla. */
 @Component({
   selector: 'app-compra-detalle',
-  imports: [RouterLink, DatePipe, DecimalPipe, FormsModule, Modal],
+  imports: [
+    RouterLink,
+    DatePipe,
+    DecimalPipe,
+    FormsModule,
+    Modal,
+    IconoProducto,
+    LucideDynamicIcon,
+  ],
   templateUrl: './compra-detalle.html',
 })
 export class CompraDetalle implements OnInit {

@@ -1,6 +1,8 @@
 import { Component, inject, input, numberAttribute, OnInit, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { Almacen } from '../../models/almacen';
 import { Producto } from '../../models/catalogo';
 import { Movimiento, TIPOS_MOVIMIENTO } from '../../models/operaciones';
@@ -18,7 +20,15 @@ const opcional = (v: unknown) => (v == null || v === '' ? null : numberAttribute
 /** Kardex: historial de movimientos con stock anterior y resultante. Acepta ?idProducto=&idAlmacen= en la URL. */
 @Component({
   selector: 'app-kardex',
-  imports: [FormsModule, DatePipe, DecimalPipe, BuscadorProducto, Paginador],
+  imports: [
+    FormsModule,
+    DatePipe,
+    DecimalPipe,
+    BuscadorProducto,
+    Paginador,
+    IconoProducto,
+    LucideDynamicIcon,
+  ],
   templateUrl: './kardex.html',
 })
 export class Kardex implements OnInit {

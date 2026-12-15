@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { AuthApi } from '../../services/auth-api';
 import { Sesion } from '../../security/sesion';
 import { mensajeError } from '../../shared/mensaje-error';
@@ -8,7 +9,7 @@ import { mensajeError } from '../../shared/mensaje-error';
 /** Inicio de sesión: envía correo y contraseña a POST /api/auth/login y guarda el token JWT. */
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, LucideDynamicIcon],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

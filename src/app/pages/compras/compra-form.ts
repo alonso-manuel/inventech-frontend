@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { Almacen, Proveedor, TipoComprobante } from '../../models/almacen';
 import { Producto } from '../../models/catalogo';
 import { AlmacenApi } from '../../services/almacen-api';
@@ -22,7 +24,15 @@ interface LineaCompra {
 /** Registro de compra: cabecera + productos con su costo y, si controlan serie, sus números de serie. */
 @Component({
   selector: 'app-compra-form',
-  imports: [ReactiveFormsModule, FormsModule, RouterLink, DecimalPipe, BuscadorProducto],
+  imports: [
+    ReactiveFormsModule,
+    FormsModule,
+    RouterLink,
+    DecimalPipe,
+    BuscadorProducto,
+    IconoProducto,
+    LucideDynamicIcon,
+  ],
   templateUrl: './compra-form.html',
 })
 export class CompraForm {

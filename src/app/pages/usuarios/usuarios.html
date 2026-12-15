@@ -1,9 +1,9 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-  <h1 class="h3 mb-0">Usuarios</h1>
-  <button type="button" class="btn btn-primary" (click)="nuevo()"><i class="bi bi-person-plus me-1"></i>Nuevo usuario</button>
+  <h1 class="h3 mb-0"><span class="icono-caja indigo"><svg lucideIcon="Users"></svg></span> Usuarios</h1>
+  <button type="button" class="btn btn-primary" (click)="nuevo()"><svg lucideIcon="UserRoundPlus"></svg>Nuevo usuario</button>
 </div>
 
-<div class="card shadow-sm border-0">
+<div class="card">
   <div class="card-body">
     @if (cargando()) {
       <div class="text-center py-4"><div class="spinner-border text-primary" role="status"></div></div>
@@ -18,16 +18,16 @@
               <tr>
                 <td>{{ u.nombres }} {{ u.apellidos }}</td>
                 <td>{{ u.email }}</td>
-                <td><span class="badge text-bg-primary">{{ u.rol }}</span></td>
+                <td><span class="badge indigo"><svg lucideIcon="ShieldCheck"></svg> {{ u.rol }}</span></td>
                 <td><span class="badge" [class.text-bg-success]="u.activo" [class.text-bg-secondary]="!u.activo">
                   {{ u.activo ? 'Activo' : 'Inactivo' }}</span></td>
                 <td>{{ u.ultimoAcceso ? (u.ultimoAcceso | date: 'dd/MM/yyyy HH:mm') : '—' }}</td>
                 <td class="text-end text-nowrap">
                   <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Editar" (click)="editar(u)">
-                    <i class="bi bi-pencil"></i></button>
+                    <svg lucideIcon="Pencil"></svg></button>
                   @if (u.activo && u.idUsuario !== idActual) {
                     <button type="button" class="btn btn-sm btn-outline-danger" title="Desactivar" (click)="desactivar(u)">
-                      <i class="bi bi-person-x"></i></button>
+                      <svg lucideIcon="UserRoundX"></svg></button>
                   }
                 </td>
               </tr>

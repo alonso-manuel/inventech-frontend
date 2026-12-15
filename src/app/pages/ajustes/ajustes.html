@@ -1,8 +1,8 @@
-<h1 class="h3 mb-3">Ajustes de inventario</h1>
+<h1 class="h3 mb-3"><span class="icono-caja turquesa"><svg lucideIcon="SlidersHorizontal"></svg></span> Ajustes de inventario</h1>
 
 <div class="row g-3">
   <div class="col-lg-6">
-    <div class="card shadow-sm border-0">
+    <div class="card">
       <div class="card-header bg-body fw-semibold">Nuevo ajuste</div>
       <div class="card-body">
         @if (error()) { <div class="alert alert-danger py-2 small">{{ error() }}</div> }
@@ -13,7 +13,7 @@
             <div class="input-group">
               <span class="form-control text-truncate"><span class="font-monospace small text-body-secondary me-1">{{ p.sku }}</span>{{ p.nombre }}</span>
               <button type="button" class="btn btn-outline-secondary" title="Cambiar" (click)="producto.set(null)">
-                <i class="bi bi-x-lg"></i></button>
+                <svg lucideIcon="X"></svg></button>
             </div>
           } @else {
             <app-buscador-producto (seleccionado)="producto.set($event)" />
@@ -21,14 +21,14 @@
         </div>
 
         <div class="row g-3 mb-3">
-          <div class="col-6">
+          <div class="col-sm-6">
             <label for="aAlm" class="form-label">Almacén *</label>
             <select id="aAlm" class="form-select" [(ngModel)]="idAlmacen">
               <option [ngValue]="null" disabled>Seleccione...</option>
               @for (a of almacenes(); track a.idAlmacen) { <option [ngValue]="a.idAlmacen">{{ a.nombre }}</option> }
             </select>
           </div>
-          <div class="col-6">
+          <div class="col-sm-6">
             <label class="form-label d-block">Tipo *</label>
             <div class="btn-group w-100" role="group" aria-label="Tipo de ajuste">
               <input type="radio" class="btn-check" id="aNeg" value="NEGATIVO" [(ngModel)]="tipo" name="tipo">
@@ -69,15 +69,15 @@
   </div>
 
   <div class="col-lg-6">
-    <div class="card shadow-sm border-0">
+    <div class="card">
       <div class="card-header bg-body fw-semibold">Últimos ajustes</div>
       <ul class="list-group list-group-flush">
         @for (m of recientes(); track m.idMovimiento) {
           <li class="list-group-item">
             <div class="d-flex justify-content-between">
               <span><span class="badge me-1" [class.text-bg-success]="m.tipo === 'AJUSTE_POSITIVO'"
-                          [class.text-bg-danger]="m.tipo === 'AJUSTE_NEGATIVO'">{{ m.tipo === 'AJUSTE_POSITIVO' ? '+' : '−' }}{{ m.cantidad }}</span>
-                {{ m.sku }} · {{ m.almacen }}</span>
+                          [class.text-bg-info]="m.tipo === 'AJUSTE_NEGATIVO'">{{ m.tipo === 'AJUSTE_POSITIVO' ? '+' : '−' }}{{ m.cantidad }}</span>
+                <span class="font-monospace">{{ m.sku }}</span> · {{ m.almacen }}</span>
               <span class="small text-body-secondary">{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</span>
             </div>
             <div class="small text-body-secondary">{{ m.motivo }} — {{ m.usuario }}</div>

@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Almacen } from '../../models/almacen';
 import { AlmacenApi } from '../../services/almacen-api';
 import { TrasladoApi } from '../../services/traslado-api';
@@ -12,7 +13,7 @@ import { LineaMovimiento, LineasMovimiento, aDetalle, validarLineas } from '../s
 /** Registro de traslado entre dos almacenes. */
 @Component({
   selector: 'app-traslado-form',
-  imports: [ReactiveFormsModule, RouterLink, LineasMovimiento],
+  imports: [ReactiveFormsModule, RouterLink, LineasMovimiento, LucideDynamicIcon],
   templateUrl: './traslado-form.html',
 })
 export class TrasladoForm {

@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Marca } from '../../models/catalogo';
 import { Sesion } from '../../security/sesion';
 import { MarcaApi } from '../../services/marca-api';
@@ -11,7 +12,7 @@ import { Notificador } from '../../shared/notificador';
 /** Mantenimiento de marcas: listar (GET), crear (POST), editar (PUT) y eliminar (DELETE). */
 @Component({
   selector: 'app-marcas',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, Modal, LucideDynamicIcon],
   templateUrl: './marcas.html',
 })
 export class Marcas {

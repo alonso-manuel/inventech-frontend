@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Usuario } from '../../models/auth';
 import { RolItem } from '../../models/usuario';
 import { Sesion } from '../../security/sesion';
@@ -13,7 +14,7 @@ import { Notificador } from '../../shared/notificador';
 /** Gestión de usuarios (solo ADMIN). Eliminar = desactivar: el usuario queda inactivo y no puede ingresar. */
 @Component({
   selector: 'app-usuarios',
-  imports: [ReactiveFormsModule, Modal, DatePipe],
+  imports: [ReactiveFormsModule, Modal, DatePipe, LucideDynamicIcon],
   templateUrl: './usuarios.html',
 })
 export class Usuarios {

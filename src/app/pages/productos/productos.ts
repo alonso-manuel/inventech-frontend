@@ -3,6 +3,8 @@ import { DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { Categoria, Marca, ProductoResumen, Subcategoria } from '../../models/catalogo';
 import { Pagina } from '../../models/pagina';
@@ -19,7 +21,7 @@ import { Paginador } from '../../shared/paginador';
 /** Catálogo de productos: búsqueda en el servidor (debounce), filtros y paginación. */
 @Component({
   selector: 'app-productos',
-  imports: [FormsModule, RouterLink, DecimalPipe, Paginador],
+  imports: [FormsModule, RouterLink, DecimalPipe, Paginador, IconoProducto, LucideDynamicIcon],
   templateUrl: './productos.html',
 })
 export class Productos {

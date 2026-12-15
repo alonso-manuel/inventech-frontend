@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { Almacen, Inventario as FilaInventario } from '../../models/almacen';
 import { StockBajo } from '../../models/operaciones';
 import { Pagina } from '../../models/pagina';
@@ -14,7 +16,7 @@ import { Paginador } from '../../shared/paginador';
 /** Stock por producto y almacén, con las alertas de stock bajo. */
 @Component({
   selector: 'app-inventario',
-  imports: [FormsModule, RouterLink, DatePipe, Paginador],
+  imports: [FormsModule, RouterLink, DatePipe, Paginador, IconoProducto, LucideDynamicIcon],
   templateUrl: './inventario.html',
 })
 export class Inventario {

@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Subject, debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
 import { Proveedor } from '../../models/almacen';
 import { Sesion } from '../../security/sesion';
@@ -13,7 +14,7 @@ import { Notificador } from '../../shared/notificador';
 /** Mantenimiento de proveedores con búsqueda en el servidor (RUC, razón social o nombre comercial). */
 @Component({
   selector: 'app-proveedores',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, Modal, LucideDynamicIcon],
   templateUrl: './proveedores.html',
 })
 export class Proveedores {

@@ -1,32 +1,32 @@
 <div class="d-flex align-items-center gap-2 mb-3">
-  <a routerLink="/salidas" class="btn btn-sm btn-outline-secondary" title="Volver"><i class="bi bi-arrow-left"></i></a>
-  <h1 class="h3 mb-0">Salida N° {{ id() }}</h1>
+  <a routerLink="/salidas" class="btn btn-sm btn-outline-secondary" title="Volver"><svg lucideIcon="ArrowLeft"></svg></a>
+  <h1 class="h3 mb-0">Salida N° <span class="font-monospace">{{ id() }}</span></h1>
 </div>
 
 @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
 
 @if (salida(); as s) {
-  <div class="card shadow-sm border-0 mb-3">
+  <div class="card mb-3">
     <div class="card-body d-flex flex-wrap justify-content-between gap-2">
       <div>
         <div><span class="badge text-bg-info me-1">{{ s.tipo }}</span> desde <strong>{{ s.almacen }}</strong></div>
-        <div class="small mt-1">Documento: {{ s.documentoReferencia ?? '—' }} · Destinatario: {{ s.destinatario ?? '—' }}</div>
+        <div class="small mt-1">Documento: <span class="font-monospace">{{ s.documentoReferencia ?? '—' }}</span> · Destinatario: {{ s.destinatario ?? '—' }}</div>
         <div class="small text-body-secondary">Registrada por {{ s.usuario }} el {{ s.fechaSalida | date: 'dd/MM/yyyy HH:mm' }}</div>
         @if (s.observacion) { <div class="small mt-1">{{ s.observacion }}</div> }
       </div>
       <div class="text-end">
-        <span class="badge fs-6 mb-2" [class.text-bg-success]="s.estado === 'REGISTRADA'"
-              [class.text-bg-danger]="s.estado === 'ANULADA'">{{ s.estado }}</span>
+        <span class="badge mb-2" [class.registrada]="s.estado === 'REGISTRADA'"
+              [class.anulada]="s.estado === 'ANULADA'">{{ s.estado }}</span>
         @if (puedeAnular && s.estado === 'REGISTRADA') {
           <div><button type="button" class="btn btn-sm btn-outline-danger"
                        (click)="anulando.set(true); errorModal.set(null); motivoAnulacion = ''">
-            <i class="bi bi-x-octagon me-1"></i>Anular salida</button></div>
+            <svg lucideIcon="OctagonX"></svg>Anular salida</button></div>
         }
       </div>
     </div>
   </div>
 
-  <div class="card shadow-sm border-0">
+  <div class="card">
     <div class="table-responsive">
       <table class="table align-middle table-listado mb-0">
         <thead><tr><th>Producto</th><th>Número de serie</th><th class="text-end">Cantidad</th>
@@ -34,14 +34,22 @@
         <tbody>
           @for (d of s.detalles; track d.idDetalleSalida) {
             <tr>
-              <td><span class="font-monospace small text-body-secondary">{{ d.sku }}</span><br>{{ d.producto }}</td>
+              <td>
+                <div class="producto-celda">
+                  <app-icono-producto />
+                  <div>
+                    <span class="font-monospace text-body-secondary">{{ d.sku }}</span><br>
+                    {{ d.producto }}
+                  </div>
+                </div>
+              </td>
               <td class="font-monospace">{{ d.numeroSerie ?? '—' }}</td>
               <td class="text-end">{{ d.cantidad }}</td>
               <td class="text-end">{{ d.cantidadDevuelta }}</td>
               <td class="text-end">
                 @if (puedeDevolver && s.estado === 'REGISTRADA' && pendiente(d) > 0) {
                   <button type="button" class="btn btn-sm btn-outline-warning" (click)="abrirDevolucion(d)">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i>Devolver</button>
+                    <svg lucideIcon="Undo2"></svg>Devolver</button>
                 }
               </td>
             </tr>
@@ -54,7 +62,7 @@
 
 @if (devolviendo(); as d) {
   <app-modal titulo="Registrar devolución" (cerrar)="devolviendo.set(null)">
-    <p class="small mb-3">{{ d.sku }} — {{ d.producto }} @if (d.numeroSerie) { · serie <span class="font-monospace">{{ d.numeroSerie }}</span> }</p>
+    <p class="small mb-3"><span class="font-monospace">{{ d.sku }}</span> — {{ d.producto }} @if (d.numeroSerie) { · serie <span class="font-monospace">{{ d.numeroSerie }}</span> }</p>
     @if (errorModal()) { <div class="alert alert-danger py-2 small">{{ errorModal() }}</div> }
     <div class="row g-3">
       <div class="col-6">

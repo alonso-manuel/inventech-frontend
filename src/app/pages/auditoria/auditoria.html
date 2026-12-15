@@ -1,6 +1,6 @@
-<h1 class="h3 mb-3">Auditoría</h1>
+<h1 class="h3 mb-3"><span class="icono-caja indigo"><svg lucideIcon="ShieldCheck"></svg></span> Auditoría</h1>
 
-<div class="card shadow-sm border-0">
+<div class="card">
   <div class="card-body">
     <form class="row g-2 align-items-end mb-3" (ngSubmit)="buscar(0)">
       <div class="col-md-3">
@@ -19,7 +19,7 @@
         <input id="hasta" type="date" class="form-control" [(ngModel)]="hasta" name="hasta">
       </div>
       <div class="col-md-3 d-flex gap-2">
-        <button type="submit" class="btn btn-primary flex-fill"><i class="bi bi-search me-1"></i>Buscar</button>
+        <button type="submit" class="btn btn-primary flex-fill"><svg lucideIcon="Search"></svg>Buscar</button>
         <button type="button" class="btn btn-outline-secondary" (click)="limpiar()">Limpiar</button>
       </div>
     </form>
