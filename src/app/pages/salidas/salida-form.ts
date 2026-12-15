@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Almacen } from '../../models/almacen';
 import { AlmacenApi } from '../../services/almacen-api';
 import { SalidaApi } from '../../services/salida-api';
@@ -12,7 +13,7 @@ import { LineaMovimiento, LineasMovimiento, aDetalle, validarLineas } from './li
 /** Registro de salida: tipo, almacén de origen y productos (con serie: se eligen las unidades). */
 @Component({
   selector: 'app-salida-form',
-  imports: [ReactiveFormsModule, RouterLink, LineasMovimiento],
+  imports: [ReactiveFormsModule, RouterLink, LineasMovimiento, LucideDynamicIcon],
   templateUrl: './salida-form.html',
 })
 export class SalidaForm {

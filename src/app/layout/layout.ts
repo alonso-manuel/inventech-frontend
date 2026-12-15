@@ -1,5 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Sesion } from '../security/sesion';
 import { MENU } from './menu';
 import { Avisos } from '../shared/avisos';
@@ -7,7 +9,14 @@ import { Avisos } from '../shared/avisos';
 /** Estructura de las páginas internas: barra de navegación con el menú según el rol y el contenido. */
 @Component({
   selector: 'app-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, Avisos],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    NgTemplateOutlet,
+    Avisos,
+    LucideDynamicIcon,
+  ],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
 })

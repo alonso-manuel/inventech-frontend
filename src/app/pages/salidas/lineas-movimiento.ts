@@ -1,5 +1,7 @@
 import { Component, inject, input, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { Producto } from '../../models/catalogo';
 import { LineaMovimientoRequest } from '../../models/operaciones';
 import { BuscadorProducto } from '../../shared/buscador-producto';
@@ -44,11 +46,13 @@ export function validarLineas(lineas: LineaMovimiento[]): string | null {
  */
 @Component({
   selector: 'app-lineas-movimiento',
-  imports: [FormsModule, BuscadorProducto, SelectorUnidades],
+  imports: [FormsModule, BuscadorProducto, SelectorUnidades, IconoProducto, LucideDynamicIcon],
   template: `
     <app-buscador-producto (seleccionado)="agregar($event)" />
     @if (!idAlmacen()) {
-      <div class="small text-warning-emphasis mt-2"><i class="bi bi-info-circle me-1"></i>Elija primero el almacén de origen.</div>
+      <div class="small text-warning-emphasis mt-2">
+        <svg lucideIcon="Info" class="me-1"></svg>Elija primero el almacén de origen.
+      </div>
     }
     <div class="table-responsive mt-3">
       <table class="table align-top table-listado mb-0">
@@ -56,7 +60,15 @@ export function validarLineas(lineas: LineaMovimiento[]): string | null {
         <tbody>
           @for (l of lineas(); track l.producto.idProducto; let i = $index) {
             <tr>
-              <td><span class="font-monospace small text-body-secondary">{{ l.producto.sku }}</span><br>{{ l.producto.nombre }}</td>
+              <td>
+                <div class="producto-celda">
+                  <app-icono-producto [categoria]="l.producto.categoria" [subcategoria]="l.producto.subcategoria" />
+                  <div>
+                    <span class="font-monospace text-body-secondary">{{ l.producto.sku }}</span><br>
+                    {{ l.producto.nombre }}
+                  </div>
+                </div>
+              </td>
               <td>
                 @if (l.producto.controlaSerie) {
                   <app-selector-unidades [idProducto]="l.producto.idProducto" [idAlmacen]="idAlmacen()"
@@ -67,7 +79,7 @@ export function validarLineas(lineas: LineaMovimiento[]): string | null {
                 }
               </td>
               <td class="text-end"><button type="button" class="btn btn-sm btn-outline-danger" title="Quitar" (click)="quitar(i)">
-                <i class="bi bi-x-lg"></i></button></td>
+                <svg lucideIcon="X"></svg></button></td>
             </tr>
           } @empty {
             <tr><td colspan="3" class="text-center text-body-secondary py-3">Busque y agregue productos.</td></tr>

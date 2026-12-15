@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Caracteristica, Categoria, Subcategoria } from '../../models/catalogo';
 import { CaracteristicaApi } from '../../services/caracteristica-api';
 import { CategoriaApi } from '../../services/categoria-api';
@@ -15,7 +16,7 @@ import { Notificador } from '../../shared/notificador';
  */
 @Component({
   selector: 'app-categorias',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, Modal, LucideDynamicIcon],
   templateUrl: './categorias.html',
 })
 export class Categorias {

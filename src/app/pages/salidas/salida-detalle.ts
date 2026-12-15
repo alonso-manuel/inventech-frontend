@@ -2,6 +2,8 @@ import { Component, inject, input, numberAttribute, OnInit, signal } from '@angu
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
+import { IconoProducto } from '../../shared/icono-producto';
 import { ROLES_GESTION, ROLES_OPERACION } from '../../layout/menu';
 import { Almacen } from '../../models/almacen';
 import { DetalleSalida, Salida } from '../../models/operaciones';
@@ -16,7 +18,7 @@ import { Notificador } from '../../shared/notificador';
 /** Detalle de una salida. Desde aquí se registran devoluciones por línea y se anula la salida. */
 @Component({
   selector: 'app-salida-detalle',
-  imports: [RouterLink, DatePipe, FormsModule, Modal],
+  imports: [RouterLink, DatePipe, FormsModule, Modal, IconoProducto, LucideDynamicIcon],
   templateUrl: './salida-detalle.html',
 })
 export class SalidaDetalle implements OnInit {

@@ -1,12 +1,12 @@
 <div class="d-flex align-items-center gap-2 mb-3">
-  <a routerLink="/salidas" class="btn btn-sm btn-outline-secondary" title="Volver"><i class="bi bi-arrow-left"></i></a>
+  <a routerLink="/salidas" class="btn btn-sm btn-outline-secondary" title="Volver"><svg lucideIcon="ArrowLeft"></svg></a>
   <h1 class="h3 mb-0">Registrar salida</h1>
 </div>
 
 <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
   @if (error()) { <div class="alert alert-danger py-2">{{ error() }}</div> }
 
-  <div class="card shadow-sm border-0 mb-3">
+  <div class="card mb-3">
     <div class="card-body row g-3">
       <div class="col-md-3">
         <label for="tipo" class="form-label">Tipo *</label>
@@ -24,7 +24,7 @@
       </div>
       <div class="col-md-3">
         <label for="doc" class="form-label">Documento (boleta, factura, orden)</label>
-        <input id="doc" class="form-control" formControlName="documentoReferencia">
+        <input id="doc" class="form-control font-monospace" formControlName="documentoReferencia">
       </div>
       <div class="col-md-3">
         <label for="dest" class="form-label">Destinatario</label>
@@ -37,7 +37,7 @@
     </div>
   </div>
 
-  <div class="card shadow-sm border-0">
+  <div class="card">
     <div class="card-header bg-body fw-semibold">Productos</div>
     <div class="card-body">
       <app-lineas-movimiento [idAlmacen]="idAlmacen() || null" [(lineas)]="lineas" />

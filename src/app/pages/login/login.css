@@ -1,4 +1,97 @@
-.login-card {
-  width: 100%;
-  max-width: 400px;
+main {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--inv-espacio-4);
+  background:
+    radial-gradient(circle, rgb(16 45 54 / 8%) 0.8px, transparent 1px) 0 0 / 20px 20px,
+    radial-gradient(ellipse at 50% 15%, var(--inv-seleccion), transparent 70%),
+    var(--inv-fondo);
+}
+
+.acceso {
+  width: min(100%, 432px);
+  background: var(--inv-superficie);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 22px 58px -20px rgb(16 45 54 / 24%),
+    0 0 0 1px rgb(16 45 54 / 6%);
+}
+
+.identidad {
+  text-align: center;
+  padding: 36px 16px;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(115deg, var(--inv-sidebar), var(--inv-sidebar-activo));
+}
+
+.identidad::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(30deg, transparent 49%, #62e2ce40 50%, transparent 51%) 0 0 / 64px 37px,
+    linear-gradient(-30deg, transparent 49%, #62e2ce40 50%, transparent 51%) 0 0 / 64px 37px,
+    radial-gradient(circle, #62e2ce90 1.5px, transparent 2px) 0 0 / 64px 37px;
+  mask-image: linear-gradient(90deg, black, transparent 35% 65%, black);
+}
+
+.marca {
+  font-size: 1.75rem;
+}
+
+.identidad p {
+  font-size: var(--inv-tamano-tabla);
+  margin: 8px 0 0;
+  color: var(--inv-sidebar-secundario);
+}
+
+.formulario {
+  padding: clamp(24px, 6vw, 36px);
+}
+
+.campo {
+  position: relative;
+  color: var(--inv-secundario);
+}
+
+.campo > svg {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  pointer-events: none;
+}
+
+.form-control,
+.btn {
+  min-height: 46px;
+  font-size: var(--inv-tamano-base);
+}
+
+.form-control {
+  padding-left: 42px;
+}
+
+#password {
+  padding-right: 44px;
+  background-image: none;
+}
+
+.ver-clave {
+  position: absolute;
+  inset: 1px 1px auto auto;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: var(--inv-radio-control);
+}
+
+.ver-clave:hover,
+.campo:focus-within {
+  color: var(--inv-primario);
 }

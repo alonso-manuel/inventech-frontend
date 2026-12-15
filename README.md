@@ -11,7 +11,9 @@ Proyecto del curso **Desarrollo de Aplicaciones Web I** (Cibertec).
 |---|---|
 | Angular | 22 (componentes standalone, signals, control flow `@if` / `@for`) |
 | TypeScript | 6 |
-| Bootstrap | 5.3.3 y Bootstrap Icons 1.11 (por CDN) |
+| Bootstrap | 5.3.3 (CSS por CDN), personalizado con los tokens de Inventech |
+| Iconos | Lucide mediante `@lucide/angular` |
+| Tipografías | Inter y JetBrains Mono, servidas localmente mediante Fontsource |
 | Formularios | Reactive Forms y Template-driven (`ngModel`) |
 | HTTP | `HttpClient` con `fetch` e interceptor JWT |
 | Pruebas | Vitest |
@@ -93,6 +95,10 @@ src/app
 
 Convención de nombres: archivos sin sufijo (`producto-api.ts` → `ProductoApi`, `productos.ts` → `Productos`).
 Las páginas se cargan bajo demanda (`loadComponent`).
+
+La identidad visual se define en `src/styles/_design-tokens.css`, importado desde `src/styles.css`.
+Este último contiene los estilos globales y la personalización de Bootstrap. Los estilos específicos
+del layout, login e inicio están junto a sus respectivos componentes.
 
 ## Comandos
 

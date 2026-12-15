@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Almacen } from '../../models/almacen';
 import { Producto } from '../../models/catalogo';
 import { Movimiento } from '../../models/operaciones';
@@ -17,7 +18,7 @@ import { SelectorUnidades } from '../../shared/selector-unidades';
  */
 @Component({
   selector: 'app-ajustes',
-  imports: [FormsModule, DatePipe, BuscadorProducto, SelectorUnidades],
+  imports: [FormsModule, DatePipe, BuscadorProducto, SelectorUnidades, LucideDynamicIcon],
   templateUrl: './ajustes.html',
 })
 export class Ajustes {

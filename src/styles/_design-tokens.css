@@ -1,0 +1,120 @@
+:root {
+  /* ========================================
+     INVENTECH · DESIGN TOKENS
+     ======================================== */
+
+  /* Superficies */
+  --inv-fondo: #f6f7f9;
+  --inv-superficie: #ffffff;
+  --inv-cabecera-tabla: #f0f2f5;
+  --inv-seleccion: #e1f5f1;
+
+  /* Texto */
+  --inv-texto: #17212b;
+  --inv-secundario: #536173;
+
+  /* Sidebar */
+  --inv-sidebar: #102d36;
+  --inv-sidebar-texto: #f4fafb;
+  --inv-sidebar-secundario: #b4ccd1;
+  --inv-sidebar-activo: #1b4852;
+  --inv-sidebar-indicador: #62e2ce;
+
+  /* Acciones principales */
+  --inv-primario: #0b6f67;
+  --inv-primario-hover: #085950;
+  --inv-sobre-primario: #ffffff;
+  --inv-foco: 2px solid var(--inv-primario);
+
+  /* Estados semánticos */
+  --inv-exito: #16643f;
+  --inv-exito-fondo: #e7f6ed;
+
+  --inv-alerta: #854600;
+  --inv-alerta-fondo: #fff3d6;
+
+  --inv-peligro: #b4232d;
+  --inv-peligro-fondo: #ffebed;
+
+  --inv-info: #1d4e91;
+  --inv-info-fondo: #eaf2ff;
+
+  --inv-neutro: #445266;
+  --inv-neutro-fondo: #edf1f5;
+
+  /* Operaciones */
+  --inv-registrada: var(--inv-exito);
+  --inv-registrada-fondo: var(--inv-exito-fondo);
+  --inv-anulada: var(--inv-peligro);
+  --inv-anulada-fondo: var(--inv-peligro-fondo);
+
+  /* Inventario */
+  --inv-stock-normal: var(--inv-exito);
+  --inv-stock-normal-fondo: var(--inv-exito-fondo);
+  --inv-stock-bajo: var(--inv-alerta);
+  --inv-stock-bajo-fondo: var(--inv-alerta-fondo);
+  --inv-stock-agotado: var(--inv-peligro);
+  --inv-stock-agotado-fondo: var(--inv-peligro-fondo);
+
+  /* Paleta de iconos por módulo y categoría */
+  --inv-turquesa: var(--inv-primario);
+  --inv-turquesa-fondo: var(--inv-seleccion);
+
+  --inv-azul: #2357ad;
+  --inv-azul-fondo: #eaf1ff;
+
+  --inv-violeta: #6841ad;
+  --inv-violeta-fondo: #f1ebff;
+
+  --inv-cian: #10627c;
+  --inv-cian-fondo: #e0f5fb;
+
+  --inv-indigo: #4449a3;
+  --inv-indigo-fondo: #eeefff;
+
+  /* Tipografía */
+  --inv-fuente: 'Inter', system-ui, sans-serif;
+  --inv-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --inv-tamano-etiqueta: 0.75rem;
+  --inv-tamano-tabla: 0.875rem;
+  --inv-tamano-base: 1rem;
+  --inv-tamano-titulo: 1.5rem;
+  --inv-tamano-kpi: 1.75rem;
+
+  --inv-peso-normal: 400;
+  --inv-peso-medio: 500;
+  --inv-peso-semibold: 600;
+  --inv-peso-bold: 700;
+
+  /* Bordes y radios */
+  --inv-borde: 1px solid #dce1e7;
+  --inv-borde-control: 1px solid #7d8998;
+
+  --inv-radio-etiqueta: 4px;
+  --inv-radio-control: 6px;
+  --inv-radio-panel: 10px;
+
+  /* Espaciado */
+  --inv-espacio-1: 4px;
+  --inv-espacio-2: 8px;
+  --inv-espacio-3: 12px;
+  --inv-espacio-4: 16px;
+  --inv-espacio-5: 20px;
+  --inv-espacio-6: 24px;
+  --inv-espacio-8: 32px;
+
+  /* Iconografía */
+  --inv-icono: 18px;
+  --inv-icono-caja: 32px;
+  --inv-icono-trazo: 1.75;
+
+  /* Dimensiones */
+  --inv-alto-fila: 44px;
+  --inv-ancho-sidebar: 15rem;
+  --inv-alto-control: 40px;
+
+  /* Elevación y transiciones */
+  --inv-sombra: 0 1px 3px rgb(16 45 54 / 6%);
+  --inv-transicion: 150ms ease;
+}

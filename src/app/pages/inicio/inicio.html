@@ -1,92 +1,146 @@
 <div class="mb-4">
-  <h1 class="h3 mb-1">Hola, {{ sesion.usuario()?.nombres }}</h1>
-  <p class="text-body-secondary mb-0">Resumen del inventario · <span class="badge text-bg-primary">{{ sesion.rol() }}</span></p>
+  <h1 class="h3 mb-1">
+    <span class="icono-caja cian"><svg lucideIcon="ChartColumn"></svg></span>
+    Resumen del inventario
+  </h1>
+  <p class="saludo">Hola, {{ sesion.usuario()?.nombres }}</p>
 </div>
 
-@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
 
 @if (datos(); as d) {
-  <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4">
-    <div class="col">
-      <div class="card shadow-sm border-0 h-100"><div class="card-body">
-        <div class="text-body-secondary small">Valor del inventario</div>
-        <div class="fs-4 fw-bold">S/ {{ d.valorInventarioPen | number: '1.2-2' }}</div>
-        <div class="small text-body-secondary">{{ d.unidadesEnStock }} unidades en stock</div>
-      </div></div>
+  <div class="indicadores">
+    <div class="card">
+      <h2>
+        <span class="icono-caja turquesa"><svg lucideIcon="Package"></svg></span>Valor del
+        inventario
+      </h2>
+      <strong>S/ {{ d.valorInventarioPen | number: '1.2-2' }}</strong>
+      <span>{{ d.unidadesEnStock }} unidades en stock</span>
     </div>
-    <div class="col">
-      <a routerLink="/inventario" class="card shadow-sm border-0 h-100 text-decoration-none"
-         [class.border-start]="d.productosStockBajo > 0" [class.border-danger]="d.productosStockBajo > 0" [class.border-4]="d.productosStockBajo > 0">
-        <div class="card-body">
-          <div class="text-body-secondary small">Productos con stock bajo</div>
-          <div class="fs-4 fw-bold" [class.text-danger]="d.productosStockBajo > 0">{{ d.productosStockBajo }}</div>
-          <div class="small text-body-secondary">de {{ d.productosActivos }} productos activos</div>
-        </div>
-      </a>
+
+    <a routerLink="/inventario" class="card" [class.alerta]="d.productosStockBajo > 0">
+      <h2>
+        <span class="icono-caja" [class.advertencia]="d.productosStockBajo > 0">
+          <svg lucideIcon="TriangleAlert"></svg>
+        </span>
+        Stock bajo
+        <svg lucideIcon="ArrowUpRight" class="ms-auto"></svg>
+      </h2>
+      <strong>{{ d.productosStockBajo }}</strong>
+      <span>de {{ d.productosActivos }} productos activos</span>
+    </a>
+
+    <div class="card">
+      <h2>
+        <span class="icono-caja azul"><svg lucideIcon="ShoppingCart"></svg></span>Compras del mes
+      </h2>
+      <strong>{{ d.comprasDelMes }}</strong>
+      <span class="font-monospace">S/ {{ d.montoComprasDelMesPen | number: '1.2-2' }}</span>
     </div>
-    <div class="col">
-      <div class="card shadow-sm border-0 h-100"><div class="card-body">
-        <div class="text-body-secondary small">Compras del mes</div>
-        <div class="fs-4 fw-bold">{{ d.comprasDelMes }}</div>
-        <div class="small text-body-secondary">S/ {{ d.montoComprasDelMesPen | number: '1.2-2' }}</div>
-      </div></div>
-    </div>
-    <div class="col">
-      <div class="card shadow-sm border-0 h-100"><div class="card-body">
-        <div class="text-body-secondary small">Salidas del mes</div>
-        <div class="fs-4 fw-bold">{{ d.salidasDelMes }}</div>
-        <div class="small text-body-secondary">{{ d.almacenesActivos }} almacenes activos</div>
-      </div></div>
+
+    <div class="card">
+      <h2>
+        <span class="icono-caja violeta"><svg lucideIcon="Receipt"></svg></span>Salidas del mes
+      </h2>
+      <strong>{{ d.salidasDelMes }}</strong>
+      <span>{{ d.almacenesActivos }} almacenes activos</span>
     </div>
   </div>
 
-  <div class="row g-3">
-    <div class="col-lg-5">
-      <div class="card shadow-sm border-0 h-100">
-        <div class="card-header bg-body fw-semibold">Valor por almacén</div>
-        <div class="card-body">
-          @for (a of d.valorPorAlmacen; track a.idAlmacen) {
-            <div class="mb-3">
-              <div class="d-flex justify-content-between small">
-                <span>{{ a.almacen }}</span><span>S/ {{ a.valorPen | number: '1.2-2' }} · {{ a.unidades }} u.</span>
-              </div>
-              <div class="progress" role="progressbar" [attr.aria-valuenow]="porcentaje(a.valorPen)" aria-valuemin="0" aria-valuemax="100"
-                   [attr.aria-label]="'Valor de ' + a.almacen" style="height: 8px">
-                <div class="progress-bar" [style.width.%]="porcentaje(a.valorPen)"></div>
-              </div>
+  <div class="reportes">
+    <section class="card">
+      <h2 class="card-header">Valor por almacén</h2>
+      <div class="card-body">
+        @for (a of d.valorPorAlmacen; track a.idAlmacen) {
+          <div class="almacen">
+            <div class="d-flex justify-content-between gap-2 flex-wrap">
+              <span class="fw-medium">{{ a.almacen }}</span>
+              <span class="font-monospace">S/ {{ a.valorPen | number: '1.2-2' }}</span>
             </div>
-          } @empty {
-            <p class="text-body-secondary mb-0">Sin almacenes activos.</p>
-          }
-        </div>
+            <div
+              class="progress"
+              role="progressbar"
+              [attr.aria-valuenow]="porcentaje(a.valorPen)"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-label]="'Valor de ' + a.almacen"
+            >
+              <div class="progress-bar" [style.width.%]="porcentaje(a.valorPen)"></div>
+            </div>
+            <div class="d-flex justify-content-between text-body-secondary small">
+              <span>{{ a.unidades }} unidades</span>
+              <span class="font-monospace">{{ porcentaje(a.valorPen) }}%</span>
+            </div>
+          </div>
+        } @empty {
+          <p class="text-body-secondary mb-0">Sin almacenes activos.</p>
+        }
       </div>
-    </div>
-    <div class="col-lg-7">
-      <div class="card shadow-sm border-0 h-100">
-        <div class="card-header bg-body d-flex justify-content-between">
-          <span class="fw-semibold">Últimos movimientos</span>
-          <a routerLink="/kardex" class="small">Ver kardex</a>
+    </section>
+
+    <section class="card" [class.sin-movimientos]="!d.ultimosMovimientos.length">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="mb-0">Últimos movimientos</h2>
+        <a routerLink="/kardex" class="enlace">Ver kardex <svg lucideIcon="ArrowRight"></svg></a>
+      </div>
+      @if (!d.ultimosMovimientos.length) {
+        <div class="vacio">
+          <svg lucideIcon="History"></svg>
+          Todavía no hay movimientos.
         </div>
+      } @else {
         <div class="table-responsive">
-          <table class="table table-sm align-middle mb-0">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Movimiento</th>
+                <th>SKU / Almacén</th>
+                <th class="text-end">Cantidad</th>
+              </tr>
+            </thead>
             <tbody>
               @for (m of d.ultimosMovimientos; track m.idMovimiento) {
                 <tr>
-                  <td class="small text-nowrap text-body-secondary">{{ m.fecha | date: 'dd/MM HH:mm' }}</td>
-                  <td><span class="badge" [class.text-bg-success]="tipos[m.tipo].entrada"
-                            [class.text-bg-danger]="!tipos[m.tipo].entrada">{{ tipos[m.tipo].texto }}</span></td>
-                  <td class="small">{{ m.sku }} · {{ m.almacen }}</td>
-                  <td class="text-end fw-semibold">{{ tipos[m.tipo].entrada ? '+' : '−' }}{{ m.cantidad }}</td>
-                  <td class="small text-body-secondary">{{ m.documento }}</td>
+                  <td class="text-nowrap">
+                    {{ m.fecha | date: 'dd/MM' }}
+                    <div class="small text-body-secondary">{{ m.fecha | date: 'HH:mm' }}</div>
+                  </td>
+                  <td>
+                    <span
+                      class="badge"
+                      [class.text-bg-success]="tipos[m.tipo].entrada"
+                      [class.text-bg-info]="!tipos[m.tipo].entrada"
+                    >
+                      @if (tipos[m.tipo].entrada) {
+                        <svg lucideIcon="ArrowDownLeft"></svg>
+                      } @else {
+                        <svg lucideIcon="ArrowUpRight"></svg>
+                      }
+                      {{ tipos[m.tipo].texto }}
+                    </span>
+                    <div class="font-monospace text-body-secondary">{{ m.documento }}</div>
+                  </td>
+                  <td>
+                    <span class="font-monospace">{{ m.sku }}</span>
+                    <div class="small text-body-secondary">{{ m.almacen }}</div>
+                  </td>
+                  <td
+                    class="text-end font-monospace fw-semibold"
+                    [class.text-success]="tipos[m.tipo].entrada"
+                  >
+                    {{ tipos[m.tipo].entrada ? '+' : '−' }}{{ m.cantidad }}
+                  </td>
                 </tr>
-              } @empty {
-                <tr><td class="text-body-secondary p-3">Todavía no hay movimientos.</td></tr>
               }
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
+      }
+    </section>
   </div>
 } @else if (!error()) {
   <div class="text-center py-5"><div class="spinner-border text-primary" role="status"></div></div>

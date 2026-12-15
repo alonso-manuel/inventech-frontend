@@ -1,6 +1,7 @@
 import { Component, inject, input, numberAttribute, OnInit, signal } from '@angular/core';
 import { FormArray, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Caracteristica, Categoria, Marca, Producto, Subcategoria } from '../../models/catalogo';
 import { CategoriaApi } from '../../services/categoria-api';
 import { MarcaApi } from '../../services/marca-api';
@@ -15,7 +16,7 @@ import { Notificador } from '../../shared/notificador';
  */
 @Component({
   selector: 'app-producto-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, LucideDynamicIcon],
   templateUrl: './producto-form.html',
 })
 export class ProductoForm implements OnInit {

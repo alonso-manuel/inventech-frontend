@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { ROLES_OPERACION } from '../../layout/menu';
 import { Almacen } from '../../models/almacen';
 import { TrasladoResumen } from '../../models/operaciones';
@@ -16,7 +17,7 @@ import { Paginador } from '../../shared/paginador';
 /** Listado de traslados entre almacenes. */
 @Component({
   selector: 'app-traslados',
-  imports: [FormsModule, RouterLink, DatePipe, Paginador],
+  imports: [FormsModule, RouterLink, DatePipe, Paginador, LucideDynamicIcon],
   templateUrl: './traslados.html',
 })
 export class Traslados {

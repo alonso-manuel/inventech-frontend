@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Almacen } from '../../models/almacen';
 import { Sesion } from '../../security/sesion';
 import { AlmacenApi } from '../../services/almacen-api';
@@ -11,7 +12,7 @@ import { Notificador } from '../../shared/notificador';
 /** Mantenimiento de almacenes: listar (GET), crear (POST), editar (PUT) y eliminar (DELETE). */
 @Component({
   selector: 'app-almacenes',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [ReactiveFormsModule, Modal, LucideDynamicIcon],
   templateUrl: './almacenes.html',
 })
 export class Almacenes {

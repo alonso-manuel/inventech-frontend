@@ -1,8 +1,9 @@
+import type * as iconos from '../shared/iconos';
 import { Rol } from '../models/auth';
 
 export interface OpcionMenu {
   etiqueta: string;
-  icono: string;
+  icono: keyof typeof iconos;
   ruta: string;
   /** Roles que ven la opción. Vacío = todos los usuarios autenticados. */
   roles: Rol[];
@@ -21,37 +22,37 @@ export const MENU: GrupoMenu[] = [
   {
     titulo: 'Catálogo',
     opciones: [
-      { etiqueta: 'Productos', icono: 'bi-laptop', ruta: '/productos', roles: [] },
-      { etiqueta: 'Categorías', icono: 'bi-diagram-3', ruta: '/categorias', roles: GESTION },
-      { etiqueta: 'Marcas', icono: 'bi-tag', ruta: '/marcas', roles: GESTION },
-      { etiqueta: 'Características', icono: 'bi-list-check', ruta: '/caracteristicas', roles: GESTION },
+      { etiqueta: 'Productos', icono: 'Laptop', ruta: '/productos', roles: [] },
+      { etiqueta: 'Categorías', icono: 'Network', ruta: '/categorias', roles: GESTION },
+      { etiqueta: 'Marcas', icono: 'Tag', ruta: '/marcas', roles: GESTION },
+      { etiqueta: 'Características', icono: 'ListChecks', ruta: '/caracteristicas', roles: GESTION },
     ],
   },
   {
     titulo: 'Inventario',
     opciones: [
-      { etiqueta: 'Stock', icono: 'bi-boxes', ruta: '/inventario', roles: [] },
-      { etiqueta: 'Unidades', icono: 'bi-upc-scan', ruta: '/unidades', roles: [] },
-      { etiqueta: 'Kardex', icono: 'bi-journal-text', ruta: '/kardex', roles: [] },
-      { etiqueta: 'Almacenes', icono: 'bi-building', ruta: '/almacenes', roles: GESTION },
+      { etiqueta: 'Stock', icono: 'Package', ruta: '/inventario', roles: [] },
+      { etiqueta: 'Unidades', icono: 'ScanBarcode', ruta: '/unidades', roles: [] },
+      { etiqueta: 'Kardex', icono: 'ChartColumn', ruta: '/kardex', roles: [] },
+      { etiqueta: 'Almacenes', icono: 'Warehouse', ruta: '/almacenes', roles: GESTION },
     ],
   },
   {
     titulo: 'Operaciones',
     opciones: [
-      { etiqueta: 'Compras', icono: 'bi-cart-plus', ruta: '/compras', roles: [] },
-      { etiqueta: 'Salidas', icono: 'bi-box-arrow-right', ruta: '/salidas', roles: [] },
-      { etiqueta: 'Devoluciones', icono: 'bi-arrow-counterclockwise', ruta: '/devoluciones', roles: [] },
-      { etiqueta: 'Traslados', icono: 'bi-arrow-left-right', ruta: '/traslados', roles: [] },
-      { etiqueta: 'Ajustes', icono: 'bi-sliders', ruta: '/ajustes', roles: GESTION },
-      { etiqueta: 'Proveedores', icono: 'bi-truck', ruta: '/proveedores', roles: [] },
+      { etiqueta: 'Compras', icono: 'ShoppingCart', ruta: '/compras', roles: [] },
+      { etiqueta: 'Salidas', icono: 'Receipt', ruta: '/salidas', roles: [] },
+      { etiqueta: 'Devoluciones', icono: 'Undo2', ruta: '/devoluciones', roles: [] },
+      { etiqueta: 'Traslados', icono: 'ArrowRightLeft', ruta: '/traslados', roles: [] },
+      { etiqueta: 'Ajustes', icono: 'SlidersHorizontal', ruta: '/ajustes', roles: GESTION },
+      { etiqueta: 'Proveedores', icono: 'Truck', ruta: '/proveedores', roles: [] },
     ],
   },
   {
     titulo: 'Administración',
     opciones: [
-      { etiqueta: 'Usuarios', icono: 'bi-people', ruta: '/usuarios', roles: ['ADMIN'] },
-      { etiqueta: 'Auditoría', icono: 'bi-shield-check', ruta: '/auditoria', roles: ['ADMIN', 'AUDITOR'] },
+      { etiqueta: 'Usuarios', icono: 'Users', ruta: '/usuarios', roles: ['ADMIN'] },
+      { etiqueta: 'Auditoría', icono: 'ShieldCheck', ruta: '/auditoria', roles: ['ADMIN', 'AUDITOR'] },
     ],
   },
 ];

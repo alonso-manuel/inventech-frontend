@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { ROLES_OPERACION } from '../../layout/menu';
 import { Proveedor } from '../../models/almacen';
 import { CompraResumen } from '../../models/operaciones';
@@ -16,7 +17,7 @@ import { Paginador } from '../../shared/paginador';
 /** Listado de compras con filtros por proveedor, estado y fechas. */
 @Component({
   selector: 'app-compras',
-  imports: [FormsModule, RouterLink, DatePipe, DecimalPipe, Paginador],
+  imports: [FormsModule, RouterLink, DatePipe, DecimalPipe, Paginador, LucideDynamicIcon],
   templateUrl: './compras.html',
 })
 export class Compras {

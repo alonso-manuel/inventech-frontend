@@ -1,13 +1,13 @@
-<h1 class="h3 mb-3">Categorías y subcategorías</h1>
+<h1 class="h3 mb-3"><span class="icono-caja turquesa"><svg lucideIcon="Network"></svg></span> Categorías y subcategorías</h1>
 
 <div class="row g-3">
   <!-- Categorías -->
   <div class="col-lg-5">
-    <div class="card shadow-sm border-0 h-100">
+    <div class="card h-100">
       <div class="card-header bg-body d-flex justify-content-between align-items-center">
         <span class="fw-semibold">Categorías</span>
         <button type="button" class="btn btn-sm btn-primary" (click)="nuevaCategoria()">
-          <i class="bi bi-plus-lg"></i> Nueva
+          <svg lucideIcon="Plus"></svg> Nueva
         </button>
       </div>
       <div class="list-group list-group-flush">
@@ -20,9 +20,9 @@
             </span>
             <span class="text-nowrap">
               <button type="button" class="btn btn-sm btn-light me-1" title="Editar" (click)="editarCategoria(c, $event)">
-                <i class="bi bi-pencil"></i></button>
+                <svg lucideIcon="Pencil"></svg></button>
               <button type="button" class="btn btn-sm btn-light text-danger" title="Eliminar"
-                      (click)="eliminarCategoria(c, $event)"><i class="bi bi-trash"></i></button>
+                      (click)="eliminarCategoria(c, $event)"><svg lucideIcon="Trash2"></svg></button>
             </span>
           </div>
         } @empty {
@@ -34,14 +34,14 @@
 
   <!-- Subcategorías de la categoría seleccionada -->
   <div class="col-lg-7">
-    <div class="card shadow-sm border-0 h-100">
+    <div class="card h-100">
       <div class="card-header bg-body d-flex justify-content-between align-items-center">
         <span class="fw-semibold">
           Subcategorías @if (seleccionada(); as s) { de {{ s.nombre }} }
         </span>
         @if (seleccionada()) {
           <button type="button" class="btn btn-sm btn-primary" (click)="nuevaSub()">
-            <i class="bi bi-plus-lg"></i> Nueva
+            <svg lucideIcon="Plus"></svg> Nueva
           </button>
         }
       </div>
@@ -49,26 +49,28 @@
         @if (!seleccionada()) {
           <p class="text-body-secondary mb-0">Seleccione una categoría para ver sus subcategorías.</p>
         } @else {
-          <table class="table table-hover align-middle table-listado mb-0">
-            <thead><tr><th>Nombre</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
-            <tbody>
-              @for (s of subcategorias(); track s.idSubcategoria) {
-                <tr>
-                  <td>{{ s.nombre }}</td>
-                  <td><span class="badge" [class.text-bg-success]="s.activo" [class.text-bg-secondary]="!s.activo">
-                    {{ s.activo ? 'Activa' : 'Inactiva' }}</span></td>
-                  <td class="text-end text-nowrap">
-                    <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Editar y plantilla"
-                            (click)="editarSub(s)"><i class="bi bi-pencil"></i></button>
-                    <button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar"
-                            (click)="eliminarSub(s)"><i class="bi bi-trash"></i></button>
-                  </td>
-                </tr>
-              } @empty {
-                <tr><td colspan="3" class="text-center text-body-secondary py-3">Sin subcategorías.</td></tr>
-              }
-            </tbody>
-          </table>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle table-listado mb-0">
+              <thead><tr><th>Nombre</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+              <tbody>
+                @for (s of subcategorias(); track s.idSubcategoria) {
+                  <tr>
+                    <td>{{ s.nombre }}</td>
+                    <td><span class="badge" [class.text-bg-success]="s.activo" [class.text-bg-secondary]="!s.activo">
+                      {{ s.activo ? 'Activa' : 'Inactiva' }}</span></td>
+                    <td class="text-end text-nowrap">
+                      <button type="button" class="btn btn-sm btn-outline-primary me-1" title="Editar y plantilla"
+                              (click)="editarSub(s)"><svg lucideIcon="Pencil"></svg></button>
+                      <button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar"
+                              (click)="eliminarSub(s)"><svg lucideIcon="Trash2"></svg></button>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr><td colspan="3" class="text-center text-body-secondary py-3">Sin subcategorías.</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
         }
       </div>
     </div>

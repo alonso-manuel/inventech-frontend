@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { Pagina } from '../../models/pagina';
 import { Auditoria as RegistroAuditoria } from '../../models/usuario';
 import { AuditoriaApi } from '../../services/auditoria-api';
@@ -11,7 +12,7 @@ import { Paginador } from '../../shared/paginador';
 /** Consulta de la auditoría (ADMIN y AUDITOR): accesos y operaciones, con filtros y paginación. */
 @Component({
   selector: 'app-auditoria',
-  imports: [FormsModule, DatePipe, Paginador],
+  imports: [FormsModule, DatePipe, Paginador, LucideDynamicIcon],
   templateUrl: './auditoria.html',
 })
 export class Auditoria {
