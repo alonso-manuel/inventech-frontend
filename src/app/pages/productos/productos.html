@@ -69,9 +69,10 @@
                 <td class="text-end text-nowrap">
                   <a [routerLink]="['/productos', prod.idProducto]" class="btn btn-sm btn-outline-secondary me-1" title="Ver detalle">
                     <i class="bi bi-eye"></i></a>
+                  <a routerLink="/kardex" [queryParams]="{ idProducto: prod.idProducto }"
+                     class="btn btn-sm btn-outline-primary me-1" title="Ver Kardex">
+                    <i class="bi bi-clock-history"></i></a>
                   @if (puedeEditar) {
-                    <a [routerLink]="['/productos', prod.idProducto, 'editar']" class="btn btn-sm btn-outline-primary me-1"
-                       title="Editar"><i class="bi bi-pencil"></i></a>
                     <button type="button" class="btn btn-sm btn-outline-danger" title="Eliminar" (click)="eliminar(prod)">
                       <i class="bi bi-trash"></i></button>
                   }

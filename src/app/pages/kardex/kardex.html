@@ -1,9 +1,20 @@
-<h1 class="h3 mb-3">Kardex</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Kardex</h1>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="limpiarFiltros()" title="Limpiar filtros">
+      <i class="bi bi-eraser me-1"></i>Limpiar
+    </button>
+    <button type="button" class="btn btn-outline-success btn-sm" (click)="exportarCsv()"
+            [disabled]="!movimientosFiltrados().length" title="Exportar vista actual a CSV">
+      <i class="bi bi-file-earmark-spreadsheet me-1"></i>Exportar CSV
+    </button>
+  </div>
+</div>
 
 <div class="card shadow-sm border-0">
   <div class="card-body">
     <div class="row g-2 align-items-end mb-3">
-      <div class="col-lg-5">
+      <div class="col-lg-4">
         <label class="form-label small mb-1">Producto</label>
         @if (producto(); as p) {
           <div class="input-group">
@@ -37,36 +48,65 @@
         <label class="form-label small mb-1" for="kHasta">Hasta</label>
         <input id="kHasta" type="date" class="form-control form-control-sm" [(ngModel)]="hasta" (change)="buscar(0)">
       </div>
-      <div class="col-lg-1"><button type="button" class="btn btn-outline-primary w-100" (click)="buscar(0)" title="Actualizar">
-        <i class="bi bi-arrow-clockwise"></i></button></div>
+      <div class="col-9 col-lg-2">
+        <label class="form-label small mb-1" for="kSerieDoc">Serie / Documento</label>
+        <div class="d-flex gap-1">
+          <input id="kSerieDoc" type="search" class="form-control form-control-sm" placeholder="Buscar..."
+                 [ngModel]="textoSerieDoc()" (ngModelChange)="textoSerieDoc.set($event)">
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="buscar(0)" title="Actualizar">
+            <i class="bi bi-arrow-clockwise"></i></button>
+        </div>
+      </div>
     </div>
 
     @if (pagina(); as p) {
+      @if (resumen().total > 0) {
+        <div class="d-flex flex-wrap gap-2 mb-3 small">
+          <span class="badge text-bg-light border text-body">Movimientos: <strong>{{ resumen().total }}</strong></span>
+          <span class="badge text-bg-success bg-opacity-10 text-success border border-success-subtle">Entradas: <strong>+{{ resumen().entradas }}</strong></span>
+          <span class="badge text-bg-danger bg-opacity-10 text-danger border border-danger-subtle">Salidas: <strong>-{{ resumen().salidas }}</strong></span>
+          @if (producto() && resumen().ultimoSaldo !== null) {
+            <span class="badge text-bg-primary bg-opacity-10 text-primary border border-primary-subtle">Último saldo: <strong>{{ resumen().ultimoSaldo }}</strong></span>
+          }
+        </div>
+      }
+
       <div class="table-responsive">
         <table class="table table-sm table-hover align-middle table-listado mb-0">
           <thead>
-            <tr><th>Fecha</th><th>Producto</th><th>Almacén</th><th>Tipo</th><th class="text-end">Entrada</th>
-              <th class="text-end">Salida</th><th class="text-end">Saldo</th><th class="text-end">Costo S/</th>
-              <th>Documento</th><th>Motivo</th><th>Usuario</th></tr>
+            <tr>
+              <th>Fecha</th><th>Producto</th><th>N° Serie</th><th>Almacén</th><th>Tipo</th>
+              <th class="text-end">Entrada</th><th class="text-end">Salida</th>
+              <th class="text-end">Stock ant.</th><th class="text-end">Saldo</th>
+              <th class="text-end">Costo S/</th><th>Documento</th><th>Motivo</th><th>Usuario</th>
+            </tr>
           </thead>
           <tbody>
-            @for (m of p.contenido; track m.idMovimiento) {
+            @for (m of movimientosFiltrados(); track m.idMovimiento) {
               <tr>
                 <td class="text-nowrap small">{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
                 <td><span class="font-monospace small text-body-secondary">{{ m.sku }}</span><br><span class="small">{{ m.producto }}</span></td>
+                <td class="font-monospace small text-nowrap">{{ m.numeroSerie || '—' }}</td>
                 <td class="small">{{ m.almacen }}</td>
                 <td><span class="badge" [class.text-bg-success]="tipos[m.tipo].entrada"
                           [class.text-bg-danger]="!tipos[m.tipo].entrada">{{ tipos[m.tipo].texto }}</span></td>
                 <td class="text-end text-success">{{ tipos[m.tipo].entrada ? m.cantidad : '' }}</td>
                 <td class="text-end text-danger">{{ tipos[m.tipo].entrada ? '' : m.cantidad }}</td>
-                <td class="text-end fw-semibold" [title]="'Antes: ' + m.stockAnterior">{{ m.stockResultante }}</td>
+                <td class="text-end text-body-secondary small">{{ m.stockAnterior }}</td>
+                <td class="text-end fw-semibold">{{ m.stockResultante }}</td>
                 <td class="text-end small">{{ m.costoUnitario !== null ? (m.costoUnitario | number: '1.2-2') : '' }}</td>
-                <td class="small text-nowrap">{{ m.documento }}</td>
+                <td class="small text-nowrap">
+                  @if (rutaDocumento(m.documento); as ruta) {
+                    <a [routerLink]="ruta" class="text-decoration-none">{{ m.documento }}</a>
+                  } @else {
+                    {{ m.documento }}
+                  }
+                </td>
                 <td class="small">{{ m.motivo ?? '' }}</td>
                 <td class="small">{{ m.usuario }}</td>
               </tr>
             } @empty {
-              <tr><td colspan="11" class="text-center text-body-secondary py-4">Sin movimientos.</td></tr>
+              <tr><td colspan="13" class="text-center text-body-secondary py-4">Sin movimientos.</td></tr>
             }
           </tbody>
         </table>
