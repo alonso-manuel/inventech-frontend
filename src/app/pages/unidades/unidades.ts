@@ -1,3 +1,4 @@
+import { Exportar, FiltrosReporte } from '../../shared/exportar';
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,9 +15,10 @@ import { Paginador } from '../../shared/paginador';
 /** Consulta de equipos por número de serie: dónde está y en qué estado. */
 @Component({
   selector: 'app-unidades',
-  imports: [FormsModule, RouterLink, DatePipe, Paginador],
+  imports: [Exportar, FormsModule, RouterLink, DatePipe, Paginador],
   template: `
-    <h1 class="h3 mb-3">Unidades por número de serie</h1>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3"><h1 class="h3 mb-0">Unidades por número de serie</h1>
+      <app-exportar class="ms-auto" modulo="unidades" [filtros]="aplicados" [disponible]="!!pagina()?.totalElementos" /></div>
     <div class="card shadow-sm border-0">
       <div class="card-body">
         <form class="row g-2 align-items-end mb-3" (ngSubmit)="buscar(0)">
@@ -80,11 +82,14 @@ export class Unidades {
     this.buscar(0);
   }
 
+  protected aplicados: FiltrosReporte = {};
+
   protected buscar(numero: number): void {
+    const filtros = { serie: this.serie.trim(), idAlmacen: this.idAlmacen, estado: this.estado };
     this.api
-      .unidades({ serie: this.serie.trim(), idAlmacen: this.idAlmacen, estado: this.estado, page: numero, size: 20 })
+      .unidades({ ...filtros, page: numero, size: 20 })
       .subscribe({
-        next: (p) => this.pagina.set(p),
+        next: (p) => { this.aplicados = filtros; this.pagina.set(p); },
         error: (err) => this.notificador.error(mensajeError(err)),
       });
   }

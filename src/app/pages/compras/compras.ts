@@ -1,3 +1,4 @@
+import { Exportar, FiltrosReporte } from '../../shared/exportar';
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { Paginador } from '../../shared/paginador';
 /** Listado de compras con filtros por proveedor, estado y fechas. */
 @Component({
   selector: 'app-compras',
-  imports: [FormsModule, RouterLink, DatePipe, DecimalPipe, Paginador],
+  imports: [Exportar, FormsModule, RouterLink, DatePipe, DecimalPipe, Paginador],
   templateUrl: './compras.html',
 })
 export class Compras {
@@ -37,12 +38,16 @@ export class Compras {
     this.buscar(0);
   }
 
+  protected aplicados: FiltrosReporte = {};
+
   protected buscar(numero: number): void {
+    const filtros = { idProveedor: this.idProveedor, estado: this.estado, desde: this.desde, hasta: this.hasta };
     this.cargando.set(true);
     this.api
-      .buscar({ idProveedor: this.idProveedor, estado: this.estado, desde: this.desde, hasta: this.hasta, page: numero, size: 15 })
+      .buscar({ ...filtros, page: numero, size: 15 })
       .subscribe({
         next: (p) => {
+          this.aplicados = filtros;
           this.pagina.set(p);
           this.cargando.set(false);
         },

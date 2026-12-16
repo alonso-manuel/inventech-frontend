@@ -16,6 +16,10 @@ export class KardexApi {
     return this.http.get<Pagina<Movimiento>>(`${API_URL}/kardex`, { params: parametros(filtro) });
   }
 
+  excel(filtro: Omit<Parameters<KardexApi['kardex']>[0], 'page' | 'size'>): Observable<Blob> {
+    return this.http.get(`${API_URL}/kardex/excel`, { params: parametros(filtro), responseType: 'blob' });
+  }
+
   ajustar(datos: AjusteRequest): Observable<Movimiento> {
     return this.http.post<Movimiento>(`${API_URL}/ajustes`, datos);
   }

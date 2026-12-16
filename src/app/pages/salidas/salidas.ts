@@ -1,3 +1,4 @@
+import { Exportar, FiltrosReporte } from '../../shared/exportar';
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { Paginador } from '../../shared/paginador';
 /** Listado de salidas (ventas, despachos y armados). */
 @Component({
   selector: 'app-salidas',
-  imports: [FormsModule, RouterLink, DatePipe, Paginador],
+  imports: [Exportar, FormsModule, RouterLink, DatePipe, Paginador],
   templateUrl: './salidas.html',
 })
 export class Salidas {
@@ -38,13 +39,16 @@ export class Salidas {
     this.buscar(0);
   }
 
+  protected aplicados: FiltrosReporte = {};
+
   protected buscar(numero: number): void {
+    const filtros = { tipo: this.tipo, estado: this.estado, idAlmacen: this.idAlmacen, desde: this.desde, hasta: this.hasta };
     this.cargando.set(true);
     this.api
-      .buscar({ tipo: this.tipo, estado: this.estado, idAlmacen: this.idAlmacen, desde: this.desde, hasta: this.hasta,
-                page: numero, size: 15 })
+      .buscar({ ...filtros, page: numero, size: 15 })
       .subscribe({
         next: (p) => {
+          this.aplicados = filtros;
           this.pagina.set(p);
           this.cargando.set(false);
         },

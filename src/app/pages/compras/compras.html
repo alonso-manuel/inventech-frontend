@@ -1,5 +1,6 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <h1 class="h3 mb-0">Compras</h1>
+  <app-exportar class="ms-auto" modulo="compras" [filtros]="aplicados" [disponible]="!!pagina()?.totalElementos" />
   @if (puedeRegistrar) {
     <a routerLink="/compras/nueva" class="btn btn-primary"><i class="bi bi-cart-plus me-1"></i>Registrar compra</a>
   }
@@ -51,7 +52,8 @@
                 <td><span class="badge" [class.text-bg-success]="c.estado === 'REGISTRADA'"
                           [class.text-bg-danger]="c.estado === 'ANULADA'">{{ c.estado }}</span></td>
                 <td class="text-end"><a [routerLink]="['/compras', c.idCompra]" class="btn btn-sm btn-outline-secondary"
-                       title="Ver detalle"><i class="bi bi-eye"></i></a></td>
+                       title="Ver detalle"><i class="bi bi-eye"></i></a>
+                  <app-exportar class="ms-1" modulo="compras" [id]="c.idCompra" /></td>
               </tr>
             } @empty {
               <tr><td colspan="8" class="text-center text-body-secondary py-4">No hay compras.</td></tr>

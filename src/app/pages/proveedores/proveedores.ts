@@ -1,3 +1,4 @@
+import { Exportar } from '../../shared/exportar';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -13,7 +14,7 @@ import { Notificador } from '../../shared/notificador';
 /** Mantenimiento de proveedores con búsqueda en el servidor (RUC, razón social o nombre comercial). */
 @Component({
   selector: 'app-proveedores',
-  imports: [ReactiveFormsModule, Modal],
+  imports: [Exportar, ReactiveFormsModule, Modal],
   templateUrl: './proveedores.html',
 })
 export class Proveedores {
@@ -26,7 +27,7 @@ export class Proveedores {
   protected readonly items = signal<Proveedor[]>([]);
   protected readonly cargando = signal(true);
   private readonly busqueda = new Subject<string>();
-  private texto = '';
+  protected texto = '';
 
   protected readonly editando = signal<number | null>(null);
   protected readonly guardando = signal(false);

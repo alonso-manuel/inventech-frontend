@@ -1,5 +1,6 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <h1 class="h3 mb-0">Salidas</h1>
+  <app-exportar class="ms-auto" modulo="salidas" [filtros]="aplicados" [disponible]="!!pagina()?.totalElementos" />
   @if (puedeRegistrar) {
     <a routerLink="/salidas/nueva" class="btn btn-primary"><i class="bi bi-box-arrow-right me-1"></i>Registrar salida</a>
   }
@@ -59,7 +60,8 @@
                 <td><span class="badge" [class.text-bg-success]="s.estado === 'REGISTRADA'"
                           [class.text-bg-danger]="s.estado === 'ANULADA'">{{ s.estado }}</span></td>
                 <td class="text-end"><a [routerLink]="['/salidas', s.idSalida]" class="btn btn-sm btn-outline-secondary"
-                       title="Ver detalle"><i class="bi bi-eye"></i></a></td>
+                       title="Ver detalle"><i class="bi bi-eye"></i></a>
+                  <app-exportar class="ms-1" modulo="salidas" [id]="s.idSalida" /></td>
               </tr>
             } @empty {
               <tr><td colspan="9" class="text-center text-body-secondary py-4">No hay salidas.</td></tr>

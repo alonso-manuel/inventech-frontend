@@ -1,3 +1,4 @@
+import { Exportar, FiltrosReporte } from '../../shared/exportar';
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -16,7 +17,7 @@ import { Paginador } from '../../shared/paginador';
 /** Listado de traslados entre almacenes. */
 @Component({
   selector: 'app-traslados',
-  imports: [FormsModule, RouterLink, DatePipe, Paginador],
+  imports: [Exportar, FormsModule, RouterLink, DatePipe, Paginador],
   templateUrl: './traslados.html',
 })
 export class Traslados {
@@ -35,9 +36,12 @@ export class Traslados {
     this.buscar(0);
   }
 
+  protected aplicados: FiltrosReporte = {};
+
   protected buscar(numero: number): void {
-    this.api.buscar({ idAlmacen: this.idAlmacen, desde: this.desde, hasta: this.hasta, page: numero, size: 15 }).subscribe({
-      next: (p) => this.pagina.set(p),
+    const filtros = { idAlmacen: this.idAlmacen, desde: this.desde, hasta: this.hasta };
+    this.api.buscar({ ...filtros, page: numero, size: 15 }).subscribe({
+      next: (p) => { this.aplicados = filtros; this.pagina.set(p); },
       error: (err) => this.notificador.error(mensajeError(err)),
     });
   }
