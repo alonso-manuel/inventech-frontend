@@ -1,4 +1,11 @@
-<h1 class="h3 mb-3">Kardex</h1>
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="h3 mb-0">Kardex</h1>
+  <app-exportar class="ms-auto" modulo="kardex" [filtros]="filtros()" [disponible]="!!pagina()?.totalElementos" />
+  <button type="button" class="btn btn-outline-success btn-sm" (click)="descargarExcel()"
+          [disabled]="descargando() || !pagina()?.totalElementos" title="Descargar todas las páginas filtradas">
+    <i class="bi bi-file-earmark-excel me-1"></i>{{ descargando() ? 'Generando…' : 'Exportar Excel' }}
+  </button>
+</div>
 
 <div class="card shadow-sm border-0">
   <div class="card-body">

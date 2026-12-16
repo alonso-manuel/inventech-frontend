@@ -1,3 +1,4 @@
+import { Exportar, FiltrosReporte } from '../../shared/exportar';
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +12,7 @@ import { Paginador } from '../../shared/paginador';
 /** Consulta de la auditoría (ADMIN y AUDITOR): accesos y operaciones, con filtros y paginación. */
 @Component({
   selector: 'app-auditoria',
-  imports: [FormsModule, DatePipe, Paginador],
+  imports: [Exportar, FormsModule, DatePipe, Paginador],
   templateUrl: './auditoria.html',
 })
 export class Auditoria {
@@ -29,11 +30,15 @@ export class Auditoria {
     this.buscar(0);
   }
 
+  protected aplicados: FiltrosReporte = {};
+
   protected buscar(numero = 0): void {
+    const filtros = { accion: this.accion, desde: this.desde, hasta: this.hasta };
     this.cargando.set(true);
-    this.api.buscar({ accion: this.accion, desde: this.desde, hasta: this.hasta, page: numero, size: 20 }).subscribe({
+    this.api.buscar({ ...filtros, page: numero, size: 20 }).subscribe({
       next: (p) => {
-        this.pagina.set(p);
+        this.aplicados = filtros;
+          this.pagina.set(p);
         this.cargando.set(false);
       },
       error: (err) => {

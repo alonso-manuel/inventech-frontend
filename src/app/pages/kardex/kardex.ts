@@ -1,3 +1,5 @@
+import { Exportar } from '../../shared/exportar';
+import { finalize } from 'rxjs';
 import { Component, inject, input, numberAttribute, OnInit, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +20,7 @@ const opcional = (v: unknown) => (v == null || v === '' ? null : numberAttribute
 /** Kardex: historial de movimientos con stock anterior y resultante. Acepta ?idProducto=&idAlmacen= en la URL. */
 @Component({
   selector: 'app-kardex',
-  imports: [FormsModule, DatePipe, DecimalPipe, BuscadorProducto, Paginador],
+  imports: [Exportar, FormsModule, DatePipe, DecimalPipe, BuscadorProducto, Paginador],
   templateUrl: './kardex.html',
 })
 export class Kardex implements OnInit {
@@ -61,13 +63,39 @@ export class Kardex implements OnInit {
     this.buscar(0);
   }
 
+  protected readonly descargando = signal(false);
+  private consulta = 0;
+
+  protected filtros() {
+    return { idProducto: this.producto()?.idProducto, idAlmacen: this.almacen,
+      tipo: this.tipo, desde: this.desde, hasta: this.hasta };
+  }
+
   protected buscar(numero: number): void {
-    this.api
-      .kardex({ idProducto: this.producto()?.idProducto, idAlmacen: this.almacen, tipo: this.tipo, desde: this.desde,
-                hasta: this.hasta, page: numero, size: 50 })
-      .subscribe({
-        next: (p) => this.pagina.set(p),
-        error: (err) => this.notificador.error(mensajeError(err)),
-      });
+    const consulta = ++this.consulta;
+    this.pagina.set(null);
+    this.api.kardex({ ...this.filtros(), page: numero, size: 50 }).subscribe({
+      next: p => { if (consulta === this.consulta) this.pagina.set(p); },
+      error: err => { if (consulta === this.consulta) this.notificador.error(mensajeError(err)); },
+    });
+  }
+
+  protected descargarExcel(): void {
+    this.descargando.set(true);
+    this.api.excel(this.filtros()).pipe(finalize(() => this.descargando.set(false))).subscribe({
+      next: archivo => {
+        if (!archivo?.size) {
+          this.notificador.error('No hay movimientos para exportar.');
+          return;
+        }
+        const enlace = document.createElement('a');
+        enlace.href = URL.createObjectURL(archivo);
+        const fecha = new Date().toLocaleDateString('sv-SE').replaceAll('-', '');
+        enlace.download = `Inventech_Kardex_${fecha}.xlsx`;
+        enlace.click();
+        setTimeout(() => URL.revokeObjectURL(enlace.href), 30000);
+      },
+      error: () => this.notificador.error('No se pudo descargar el Excel del Kardex. Intenta nuevamente.'),
+    });
   }
 }

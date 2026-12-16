@@ -1,5 +1,6 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <h1 class="h3 mb-0">Proveedores</h1>
+  <app-exportar class="ms-auto" modulo="proveedores" [filtros]="{ texto: texto }" [disponible]="!!items().length && !cargando()" />
   @if (puedeEditar) {
     <button type="button" class="btn btn-primary" (click)="nuevo()"><i class="bi bi-plus-lg me-1"></i>Nuevo proveedor</button>
   }

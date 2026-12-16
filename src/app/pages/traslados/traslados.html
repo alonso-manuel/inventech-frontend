@@ -1,5 +1,6 @@
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <h1 class="h3 mb-0">Traslados</h1>
+  <app-exportar class="ms-auto" modulo="traslados" [filtros]="aplicados" [disponible]="!!pagina()?.totalElementos" />
   @if (puedeRegistrar) {
     <a routerLink="/traslados/nuevo" class="btn btn-primary"><i class="bi bi-arrow-left-right me-1"></i>Registrar traslado</a>
   }
@@ -42,7 +43,8 @@
                 <td class="text-end">{{ t.totalUnidades }}</td>
                 <td class="small">{{ t.usuario }}</td>
                 <td class="text-end"><a [routerLink]="['/traslados', t.idTraslado]" class="btn btn-sm btn-outline-secondary"
-                       title="Ver detalle"><i class="bi bi-eye"></i></a></td>
+                       title="Ver detalle"><i class="bi bi-eye"></i></a>
+                  <app-exportar class="ms-1" modulo="traslados" [id]="t.idTraslado" /></td>
               </tr>
             } @empty {
               <tr><td colspan="8" class="text-center text-body-secondary py-4">No hay traslados.</td></tr>

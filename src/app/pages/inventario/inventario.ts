@@ -1,3 +1,4 @@
+import { Exportar, FiltrosReporte } from '../../shared/exportar';
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +15,7 @@ import { Paginador } from '../../shared/paginador';
 /** Stock por producto y almacén, con las alertas de stock bajo. */
 @Component({
   selector: 'app-inventario',
-  imports: [FormsModule, RouterLink, DatePipe, Paginador],
+  imports: [Exportar, FormsModule, RouterLink, DatePipe, Paginador],
   templateUrl: './inventario.html',
 })
 export class Inventario {
@@ -35,11 +36,14 @@ export class Inventario {
     this.buscar(0);
   }
 
+  protected aplicados: FiltrosReporte = {};
+
   protected buscar(numero: number): void {
+    const filtros = { idAlmacen: this.idAlmacen, texto: this.texto.trim(), soloConStock: this.soloConStock };
     this.api
-      .buscar({ idAlmacen: this.idAlmacen, texto: this.texto.trim(), soloConStock: this.soloConStock, page: numero, size: 20 })
+      .buscar({ ...filtros, page: numero, size: 20 })
       .subscribe({
-        next: (p) => this.pagina.set(p),
+        next: (p) => { this.aplicados = filtros; this.pagina.set(p); },
         error: (err) => this.notificador.error(mensajeError(err)),
       });
   }

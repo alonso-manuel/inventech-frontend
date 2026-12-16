@@ -1,3 +1,4 @@
+import { Exportar, FiltrosReporte } from '../../shared/exportar';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -19,7 +20,7 @@ import { Paginador } from '../../shared/paginador';
 /** Catálogo de productos: búsqueda en el servidor (debounce), filtros y paginación. */
 @Component({
   selector: 'app-productos',
-  imports: [FormsModule, RouterLink, DecimalPipe, Paginador],
+  imports: [Exportar, FormsModule, RouterLink, DecimalPipe, Paginador],
   templateUrl: './productos.html',
 })
 export class Productos {
@@ -67,20 +68,16 @@ export class Productos {
     this.buscar(0);
   }
 
+  protected aplicados: FiltrosReporte = {};
+
   protected buscar(numero: number): void {
+    const filtros = { texto: this.texto.trim(), idCategoria: this.idCategoria, idSubcategoria: this.idSubcategoria, idMarca: this.idMarca, activo: this.activo };
     this.cargando.set(true);
     this.productoApi
-      .buscar({
-        texto: this.texto.trim(),
-        idCategoria: this.idCategoria,
-        idSubcategoria: this.idSubcategoria,
-        idMarca: this.idMarca,
-        activo: this.activo,
-        page: numero,
-        size: 15,
-      })
+      .buscar({ ...filtros, page: numero, size: 15 })
       .subscribe({
         next: (p) => {
+          this.aplicados = filtros;
           this.pagina.set(p);
           this.cargando.set(false);
         },

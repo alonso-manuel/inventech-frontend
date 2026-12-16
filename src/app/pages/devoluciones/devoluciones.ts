@@ -1,3 +1,4 @@
+import { Exportar, FiltrosReporte } from '../../shared/exportar';
 import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,9 +13,10 @@ import { Paginador } from '../../shared/paginador';
 /** Historial de devoluciones. Se registran desde el detalle de cada salida. */
 @Component({
   selector: 'app-devoluciones',
-  imports: [FormsModule, RouterLink, DatePipe, Paginador],
+  imports: [Exportar, FormsModule, RouterLink, DatePipe, Paginador],
   template: `
-    <h1 class="h3 mb-1">Devoluciones</h1>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3"><h1 class="h3 mb-0">Devoluciones</h1>
+      <app-exportar class="ms-auto" modulo="devoluciones" [filtros]="aplicados" [disponible]="!!pagina()?.totalElementos" /></div>
     <p class="text-body-secondary small mb-3">
       Para registrar una devolución, abra la <a routerLink="/salidas">salida</a> correspondiente y use "Devolver" en la línea.
     </p>
@@ -73,9 +75,12 @@ export class Devoluciones {
     this.buscar(0);
   }
 
+  protected aplicados: FiltrosReporte = {};
+
   protected buscar(numero: number): void {
-    this.api.buscar({ desde: this.desde, hasta: this.hasta, page: numero, size: 15 }).subscribe({
-      next: (p) => this.pagina.set(p),
+    const filtros = { desde: this.desde, hasta: this.hasta };
+    this.api.buscar({ ...filtros, page: numero, size: 15 }).subscribe({
+      next: (p) => { this.aplicados = filtros; this.pagina.set(p); },
       error: (err) => this.notificador.error(mensajeError(err)),
     });
   }
