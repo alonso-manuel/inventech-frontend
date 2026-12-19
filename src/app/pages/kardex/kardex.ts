@@ -96,11 +96,12 @@ export class Kardex implements OnInit {
     this.buscar(0);
   }
 
-  protected rutaDocumento(documento?: string | null): (string | number)[] | null {
+protected rutaDocumento(documento?: string | null): (string | number)[] | null {
     if (!documento) return null;
-    const match = /^(Compra|Salida|Traslado)\s*#(\d+)/i.exec(documento.trim());
+    const match = /^(Compra|Salida|Traslado|Devoluci[oó]n)\s*#(\d+)/i.exec(documento.trim());
     if (!match) return null;
     const prefijo = match[1].toLowerCase();
+    if (prefijo.startsWith('devol')) return ['/devoluciones'];
     const ruta = prefijo === 'compra' ? '/compras' : prefijo === 'salida' ? '/salidas' : '/traslados';
     return [ruta, Number(match[2])];
   }
